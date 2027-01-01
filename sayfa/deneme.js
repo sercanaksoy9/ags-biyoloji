@@ -64,5 +64,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(s.dr){bak=s.dr;ac=null;ciz();go('ags');ust()}
  else if(s.an)baskaAnlat(+s.an)});
 addEventListener('visibilitychange',()=>{if(document.hidden&&ac&&S.sinav[ac])kay(ac)});
-return{acik:()=>ac,ciz,gecerli:r=>!!TIP[r.tip]&&Array.isArray(r.s)&&(r.p===2||(r.s=r.s.map(q=>ESKI[q]||q),r.p=2))&&Array.isArray(r.ans)&&r.s.length===r.ans.length&&r.s.length>0&&r.s.every(q=>typeof q==='string'&&soru(q)),
+return{konum(v){if(!v)return{ac,bak,i};bit=0;const r=S.sinav[v.ac];if(r&&!r.bitti){if(ac!==v.ac)i=v.i;ac=v.ac;bak=null;sayac(true)}else{if(ac&&S.sinav[ac])kay(ac);sayac(false);ac=null;bak=r?v.ac:S.sinav[v.bak]?v.bak:null}ciz()},
+ acik:()=>ac,ciz,gecerli:r=>!!TIP[r.tip]&&Array.isArray(r.s)&&(r.p===2||(r.s=r.s.map(q=>ESKI[q]||q),r.p=2))&&Array.isArray(r.ans)&&r.s.length===r.ans.length&&r.s.length>0&&r.s.every(q=>typeof q==='string'&&soru(q)),
  eksikler:()=>biten().map(r=>({at:r.at,tarih:r.tarih,K:analiz(r).gec.slice(0,10).map(k=>k.n)})),aralik:(a,b)=>biten().filter(r=>r.tarih>=a&&r.tarih<=b).map(r=>({ad:TIP[r.tip][0],k:r.k,tarih:r.tarih,t:sayim(r.s,r.ans)}))}}

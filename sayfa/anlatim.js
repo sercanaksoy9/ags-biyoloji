@@ -40,4 +40,4 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
  if(s.an==='pdf')pdfKaydet(()=>pdf(id),not);
  else if(s.an==='oku'){sinif.sus();ac=id;sinif.ciz();$('derslik').scrollIntoView()}
  else{ac=null;sinif.ciz();$('ank')?.scrollIntoView({block:'center'})}});
-return{kutu,sayfa,ciz,oku(i){oku=i;ciz();scrollTo(0,0)},acik:id=>{if(ac&&ac!==id)ac=null;return ac===id},pdf}}
+return{konumDers(v){if(v===undefined)return ac;ac=v},konum(v){if(v===undefined)return oku;oku=v;ciz()},kutu,sayfa,ciz,oku(i){oku=i;ciz();scrollTo(0,0)},acik:id=>{if(ac&&ac!==id)ac=null;return ac===id},pdf}}

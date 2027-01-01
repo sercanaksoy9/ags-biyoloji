@@ -40,4 +40,4 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t
  else if(s.es==='bak'){ac=id;sinif.ciz();$('derslik').scrollIntoView()}
  else if(s.es==='kapat'){ac=null;bit=0;sinif.ciz();$('dsk')?.scrollIntoView({block:'center'})}
  else if(s.es==='bitir'&&isReady()){if(!bit&&kay(id).ans.some(a=>a<0)){bit=1;t.textContent=`${kay(id).ans.filter(a=>a<0).length} soru boş, yine de bitir`;return}bit=0;bitir(id);sinif.ciz();$('derslik').scrollIntoView()}});
-return{kutu,sayfa,acik:id=>{if(ac&&ac!==id)ac=null;return ac===id&&!!kay(id)},sonuc:id=>{const r=kay(id);return r?.bitti?say(id,r):null},pdf}}
+return{konum(v){if(v===undefined)return ac;ac=v;bit=0},kutu,sayfa,acik:id=>{if(ac&&ac!==id)ac=null;return ac===id&&!!kay(id)},sonuc:id=>{const r=kay(id);return r?.bitti?say(id,r):null},pdf}}
