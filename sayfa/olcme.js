@@ -1,6 +1,6 @@
 // Haftalık seviye sınavı, ders arası tekrarlar, haftalık ve aylık rapor
-function olcmeKur({$,esc,S,put,key,now,parse,add,diff,W1,AGS,WK,sinif,wkOf,wdays,dd,blocks,saveDay,all,go,net,f1,short,long,isReady}){
-S.sinav={};let ac=null,i=0,bit=0,tekrar=null,tur='hafta',sec=null,kop='';
+function olcmeKur({$,esc,S,put,key,now,parse,add,diff,W1,AGS,WK,sinif,wkOf,wdays,dd,blocks,saveDay,all,go,net,f1,short,long,isReady,sil}){
+S.sinav={};let den=null,ac=null,i=0,bit=0,tekrar=null,tur='hafta',sec=null,kop='';
 const DL=()=>sinif.hepsi(),ders=id=>DL().find(x=>x[0]===id),haftaDers=w=>DL().filter(x=>x[0].startsWith('w'+w+'-')).map(x=>x[0]);
 const acilis=w=>add(W1,(w-1)*7+(w<14?5:4)),sinavGun=w=>add(W1,(w-1)*7+(w<14?6:4)),acik=w=>key(now())>=key(acilis(w));
 const son=w=>{const r=S.sinav['h'+w];return r?.bitti?r:null};
@@ -16,7 +16,9 @@ const sorular=w=>{if(w<14)return[0,1].flatMap(n=>haftaDers(w).map(id=>[id,n]));
 function takvim(){const T={},koy=(id,bas,say)=>{for(let n=0,c=0;n<21;n++){const d=add(bas,n),g=(d.getDay()+6)%7,w=wkOf(d);if(g>4||w<1||w>17||d>=AGS)continue;if(c++<say)continue;const k=key(d),L=T[k]??=[];if(L.length<2&&!L.some(x=>x.id===id)){L.push({id});return}}koy2(id,bas)},koy2=(id,bas)=>{for(let n=0;n<21;n++){const d=add(bas,n),g=(d.getDay()+6)%7,w=wkOf(d);if(g>4||w<1||w>17||d>=AGS)continue;const L=T[key(d)]??=[];if(L.length<2&&!L.some(x=>x.id===id)){L.push({id});return}}};
  const R=[];for(let w=1;w<18;w++){const r=son(w);if(r)R.push(r)}R.sort((a,b)=>a.at-b.at);
  R.forEach(r=>eksik(r).forEach((k,n)=>koy(k.id,add(parse(r.tarih),1),n%5)));
- R.forEach(r=>eksik(r).forEach((k,n)=>{if(!k.d&&!kapandi(k.id,r.at))koy(k.id,add(parse(r.tarih),15),n%5)}));return T}
+ R.forEach(r=>eksik(r).forEach((k,n)=>{if(!k.d&&!kapandi(k.id,r.at))koy(k.id,add(parse(r.tarih),15),n%5)}));
+ // AGS Sınav'da eksik çıkan, daha önce işlenmiş konular. Zaten sırada olan konu ikinci kez eklenmez.
+ (den?.eksikler()||[]).sort((a,b)=>a.at-b.at).forEach(r=>{let n=0;r.K.forEach(id=>{if(!Object.keys(T).some(k=>k>r.tarih&&T[k].some(x=>x.id===id)))koy(id,add(parse(r.tarih),1),n++%5)})});return T}
 let T={};
 const aralar=(k)=>(T[k]||[]).map(x=>{const L=ders(x.id);return{id:'r'+x.id,ders:L[1],konu:L[2],dk:10,tek:x.id}});
 // Günün bloklarına sınavı ve ara tekrarları ekler, toplam süre değişmez.
@@ -60,7 +62,7 @@ function rapor(){const el=$('rapor');if(!el)return;const bu=Math.min(Math.max(wk
     Y.push(A.length?'Gelecek haftanın önceliği: '+A.slice(0,3).map(k=>ders(k.id)[2]).join('; ')+'.':'Açık kalan eksik konu yok.');
     h+=`<div class="note"><p><b>Sercan Hoca'nın değerlendirmesi:</b> ${esc(Y.join(' '))}</p></div>${dersTablo(dersOz(r),L)}<h3 style="margin-top:24px">Eksik konular</h3>${eksikHtml(r)}`;
     kt=`${w}. hafta raporu\nSınav: ${t.d} doğru, ${t.y} yanlış, ${t.b} boş, ${f1(net(t))} net\nÇalışma: ${c.c} / ${c.p} dk\nKendi çözdüğün: ${n} soru\n`+Object.entries(dersOz(r)).map(([k,o])=>`${k}: ${o.d}/${o.d+o.y+o.b}`).join('\n')+'\nEksik konular: '+(E.map(k=>ders(k.id)[2]+(kapandi(k.id,r.at)?' (kapandı)':'')).join(', ')||'yok')+'\n'+Y.join(' ')}
-   else h+=`<p>${acik(w)?'Bu haftanın sınavı henüz çözülmedi.':'Haftanın sınavı '+long(acilis(w))+' günü açılır.'} Sınavdan sonra burada ders ders başarın ve eksik konuların görünür.</p>${acik(w)?`<button data-sa="${w}">Sınava başla</button>`:''}${dersTablo({},L)}`}}
+   else h+=`<p>${acik(w)?'Bu haftanın sınavı henüz çözülmedi.':'Haftanın sınavı '+long(acilis(w))+' günü açılır.'} Sınavdan sonra burada ders ders başarın ve eksik konuların görünür.</p>${acik(w)?`<button data-sa="${w}">Sınava başla</button>`:''}${dersTablo({},L)}`}h+=denHtml(key(G[0]),key(G[6]))}
  else{const m=aylar.some(a=>a[0]===sec)?sec:Math.min(now().getMonth(),3),W=aySinav(m),R=W.filter(son),G=[];for(let d=parse(`2027-0${m+1}-01`);d.getMonth()===m;d=add(d,1))G.push(d);const c=calisma(G),L=soruKayit(key(G[0]),key(G.at(-1))),n=Object.values(L).reduce((a,o)=>a+o.d+o.y+o.b,0);
   h=`<div class="row" style="margin-top:18px">${aylar.map(([x,a])=>`<button class="${x===m?'':'q'}" data-rm="${x}" aria-pressed="${x===m}">${a}</button>`).join('')}</div>`;
   const X={},Z={};let t={d:0,y:0,b:0};R.forEach(w=>{const r=son(w);Object.entries(dersOz(r)).forEach(([k,o])=>{const q=X[k]??={d:0,y:0,b:0};q.d+=o.d;q.y+=o.y;q.b+=o.b;t.d+=o.d;t.y+=o.y;t.b+=o.b});eksik(r).forEach(k=>{Z[k.id]={k,r}})});
@@ -68,7 +70,7 @@ function rapor(){const el=$('rapor');if(!el)return;const bu=Math.min(Math.max(wk
   if(R.length){const E=Object.values(Z),A=E.filter(z=>!kapandi(z.k.id,z.r.at)),S2=Object.entries(X).sort((a,b)=>yuz(a[1])-yuz(b[1])),Y=[];Y.push(yuz(t)>=HEDEF[m]?'Ay hedefini tutturdun.':`Ay hedefinin ${HEDEF[m]-yuz(t)} puan altındasın.`);if(S2.length>1&&yuz(S2[0][1])<yuz(S2.at(-1)[1]))Y.push(`En düşük ders ${S2[0][0]} (%${yuz(S2[0][1])}), en yüksek ${S2.at(-1)[0]} (%${yuz(S2.at(-1)[1])}).`);Y.push(`${E.length} eksik konudan ${E.length-A.length} tanesi tekrarla kapandı.`);
    h+=`<div class="note"><p><b>Sercan Hoca'nın değerlendirmesi:</b> ${esc(Y.join(' '))}</p></div><h3 style="margin-top:24px">Haftadan haftaya sınav başarısı</h3>${W.map(w=>{const r=son(w);return cubuk(w+'. hafta',r?yuz(topla(konular(r))):0,r?'%'+yuz(topla(konular(r))):'-')}).join('')}<h3 style="margin-top:24px">Derslere göre</h3>${dersTablo(X,L)}<h3 style="margin-top:24px">Ay sonunda açık kalan konular</h3>${A.length?A.map(z=>`<div class="blk" style="grid-template-columns:minmax(0,1fr) auto"><div><h3>${esc(ders(z.k.id)[2])}</h3><p>${ders(z.k.id)[1]} · ${z.k.id.slice(1).split('-')[0]}. hafta · ${z.k.d+z.k.y+z.k.b} sorudan ${z.k.d} doğru</p></div><button class="q" data-tek="${z.k.id}">Tekrar et</button></div>`).join(''):'<p>Açık konu kalmadı.</p>'}`;
    kt=`${aylar[m][1]} raporu\nSınav başarısı: %${yuz(t)}, hedef %${HEDEF[m]}, ${R.length}/${W.length} sınav\nÇalışma: ${f1(c.c/60)} saat\n`+S2.map(([k,o])=>`${k}: ${o.d}/${o.d+o.y+o.b}`).join('\n')+'\nAçık konular: '+(A.map(z=>ders(z.k.id)[2]).join(', ')||'yok')+'\n'+Y.join(' ')}
-  else h+='<p>Bu ay henüz haftalık sınav çözülmedi. İlk sınavdan sonra haftalık gidişin, ders ortalamaların ve açık konuların burada toplanır.</p>'+dersTablo({},L)}
+  else h+='<p>Bu ay henüz haftalık sınav çözülmedi. İlk sınavdan sonra haftalık gidişin, ders ortalamaların ve açık konuların burada toplanır.</p>'+dersTablo({},L);h+=denHtml(key(G[0]),key(G.at(-1)))}
  kop=kt;el.innerHTML=bas+h+(kt?'<div class="row" style="margin-top:20px"><button class="q" data-rk>Raporu kopyala</button><span id="rkm" role="status"></span></div>':'')+'<p class="sm" style="margin-top:18px">Her konudan iki soru soruluyor. Bu, eksik konuyu bulmak için bir işarettir, gerçek sınav puanı tahmini değildir. Ay hedeflerinden Ocak programdaki hedeftir, sonrakiler bizim önerimizdir.</p>'}
 
 function bitir(w){const r=S.sinav['h'+w];r.bitti=true;r.at=Date.now();r.tarih=key(now());const m=Math.round((r.at-r.bas)/6e4);r.dk=m>0&&m<=180?m:0;kaydetHam(w);
@@ -94,4 +96,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 // Kayıtta sorular "ders:sıra" metni olarak durur, bellekte [ders, sıra] olarak kullanılır.
 function duzelt(){for(const k in S.sinav){const r=S.sinav[k];if(k[0]==='h'&&Array.isArray(r.s))r.s=r.s.map(x=>typeof x==='string'?[x.split(':')[0],+x.split(':')[1]]:x)}}
 function kaydetHam(w){const r=S.sinav['h'+w];put('sinav/h'+w,{...r,ans:[...r.ans],s:r.s.map(x=>typeof x==='string'?x:x.join(':'))})}
-return{ekle,hesapla(){duzelt();T=takvim()},ciz(){sinavlar();rapor()},yukle(D){const y={};D.forEach(x=>{const v=x.data();if(/^h\d+$/.test(x.id)?Array.isArray(v.s)&&Array.isArray(v.ans)&&v.s.length===v.ans.length&&v.s.every(q=>SINAV[String(q).split(':')[0]]?.[+String(q).split(':')[1]]):/^t-w\d+-\w\d?$/.test(x.id)&&SINAV[x.id.slice(2)])y[x.id]=JSON.parse(JSON.stringify(v))});S.sinav=y}}}
+const denHtml=(a,b)=>{const D=den?.aralik(a,b)||[];return D.length?`<h3 style="margin-top:24px">AGS Sınav denemeleri</h3>${D.map(x=>`<div class="blk" style="grid-template-columns:minmax(0,1fr) auto"><div><h3>${x.ad}</h3><p>${short(parse(x.tarih))} · ${x.t.d} doğru, ${x.t.y} yanlış, ${x.t.b} boş · ${f1(net(x.t))} net</p></div><button class="q" data-dr="${x.k}">Analizi aç</button></div>`).join('')}`:''};
+return{bagla:d=>{den=d},sil(k){delete S.sinav[k];sil('sinav/'+k)},ekle,hesapla(){duzelt();T=takvim()},ciz(){sinavlar();rapor()},yukle(D){const y={};D.forEach(x=>{const v=x.data();if(/^d\d+$/.test(x.id)?den?.gecerli(v):/^h\d+$/.test(x.id)?Array.isArray(v.s)&&Array.isArray(v.ans)&&v.s.length===v.ans.length&&v.s.every(q=>SINAV[String(q).split(':')[0]]?.[+String(q).split(':')[1]]):/^t-w\d+-\w\d?$/.test(x.id)&&SINAV[x.id.slice(2)])y[x.id]=JSON.parse(JSON.stringify(v))});const c=den?.acik();if(c&&S.sinav[c]&&!S.sinav[c].bitti&&!y[c]?.bitti)y[c]=S.sinav[c];S.sinav=y}}}
