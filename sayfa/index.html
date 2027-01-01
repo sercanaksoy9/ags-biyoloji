@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGS Biyoloji programı</title>
+<meta name="claude:search" content="Turkish study planner for the 2027 MEB-AGS and ÖABT Biology exams. It has a virtual classroom where a drawn teacher, Sercan Hoca, narrates illustrated lessons with check questions and mini tests. It also shows today's study blocks, an 18-week calendar drawn as stained tissue cells, a placement test, a log with spaced repetition and exam facts. Also known as a sanal dershane, çalışma programı or study tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170f28);--ink:light-dark(#21143a,#f3ecf7);--soft:light-dark(#fbe6ec,#2b1c44);--mute:light-dark(#665a7a,#b9abcf);--line:light-dark(#dccfe0,#47345f);--act:light-dark(#4a2a82,#f4b3c6);--on:light-dark(#fff,#21143a);--ok:light-dark(#1d6b4f,#8fe0bd);--bad:light-dark(#b3203f,#ff9db0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-bottom:12px}h3{font-size:19px}
+p{margin:8px 0;max-width:68ch}a{color:var(--act)}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+header{background:#341c60;color:#fff}header p{color:#f3d3de}
+.nums{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 20px}.nums b{font:700 30px/1.1 Gabarito;display:block}.nums span{font-size:14px;color:#f3d3de}
+.tissue{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.cell{border:0;min-height:74px;padding:6px 2px;background:#f2b5c7;color:#2a154f;font:600 13px Figtree;cursor:pointer;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cell:nth-child(even){border-radius:54% 46% 44% 56%/46% 55% 45% 54%}
+.cell i{width:26px;height:26px;border-radius:50%;border:2px solid #4a2a82;display:block}
+.cell.now{background:#fff;outline:3px solid #ff5d86}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;display:flex;gap:4px;padding:6px max(5vw,16px)}
+nav a{flex:none;padding:10px 14px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:8px}
+nav a[aria-current=page]{background:var(--act);color:var(--on)}
+button,.btn{font:600 16px Figtree;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:var(--on);cursor:pointer}
+button.q{background:transparent;color:var(--act)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ff5d86;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.blk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.blk input{width:28px;height:28px;accent-color:#7a3fb8;margin:8px}.blk.on h3{text-decoration:line-through;color:var(--mute)}
+.blk p,.sm{font-size:14px;color:var(--mute);margin:2px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px}
+.note{background:var(--soft);padding:14px 16px;border-radius:10px;margin:14px 0}.note p{margin:0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;align-items:end}
+label{font-weight:600;font-size:14px;display:block}.w{grid-column:1/-1}
+input:not([type=checkbox]),select{width:100%;min-height:44px;font:16px Figtree;padding:8px 10px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:transparent;color:var(--ink);border-color:var(--line);font-weight:400}
+.opt.r{border:2px solid var(--ok)}.opt.x{border:2px solid var(--bad)}.opt:disabled{opacity:1}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bar div{background:var(--soft);height:20px}.bar div i{display:block;height:100%;background:#7a3fb8}.bar b{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+section[hidden]{display:none}.err{color:var(--bad);font-weight:600}dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:2px 0;max-width:68ch}
+.sahne{position:relative;background:#e9dcef;border-radius:14px;overflow:hidden;padding:14px 14px 0;color:#21143a}
+.tahta{background:#341c60;color:#fff;border:8px solid #b98a5e;border-radius:8px;min-height:330px;width:calc(100% - 150px);padding:14px 16px}.tahta h3{font-size:22px;margin-bottom:8px}.tahta svg{width:100%;height:auto;max-height:330px;display:block;font-family:Figtree,sans-serif;font-weight:600}.tahta td{border-color:#6d54a0}.tahta .buyuk{font:600 clamp(20px,3vw,30px)/1.35 Gabarito;margin-top:24px}
+.hoca{width:150px;display:block;flex:none}.sahne .hoca{position:absolute;right:6px;bottom:92px;width:150px}.altyazi{position:relative;background:#21143a;color:#fff;margin:0 -14px;padding:12px 18px;max-width:none;min-height:92px;font-size:17px}
+.ilerle{background:#6d54a0;height:5px;margin:0 -14px;position:relative}.ilerle i{display:block;height:100%;background:#ff5d86}.kumanda{margin-top:12px}
+.agiz{transform-box:fill-box;transform-origin:center}.goz{transform-box:fill-box;transform-origin:center;animation:goz 5s infinite}.konus .agiz{animation:agiz .28s infinite alternate}.an{animation:an .6s both}
+@keyframes agiz{from{transform:scaleY(.6)}to{transform:scaleY(2.4)}}@keyframes goz{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}@keyframes an{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.an,.goz,.konus .agiz{animation:none}}
+.vid{margin:20px 0}.vid>div{margin:0 0 14px}.vid a{font-weight:600}.karsila{display:flex;gap:20px;align-items:center;background:var(--soft);border-radius:14px;padding:16px 20px 0}.karsila>div{padding-bottom:16px;flex:1}#koc{margin-bottom:28px;padding-top:10px}#koc .hoca{width:84px}#koc p{margin:2px 0}
+.soru{max-width:60ch;line-height:1.35;margin:6px 0 10px}.sor{margin-top:32px;border-top:1px solid var(--line);padding-top:18px}.ben,.hc{white-space:pre-wrap;padding:10px 14px;border-radius:10px;width:fit-content;max-width:60ch}.ben{background:var(--act);color:var(--on);margin-left:auto}.hc{background:var(--soft)}.sorsat{margin-top:10px;flex-wrap:nowrap}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:600px){.tahta{width:100%;min-height:250px;padding:10px}.sahne .hoca{position:relative;right:auto;bottom:auto;width:96px;margin:6px auto -4px}.karsila .hoca{width:96px}.karsila{gap:12px;padding:12px 12px 0}}
+@media(max-width:600px){.tissue{grid-template-columns:repeat(6,minmax(0,1fr))}.blk{grid-template-columns:44px minmax(0,1fr)}.blk>.q,.blk>input~button{grid-column:2;justify-self:start}.bar{grid-template-columns:104px minmax(0,1fr) 48px}table{font-size:13px}}
+</style></head><body>
+<header class="band"><div class="in"><h1>AGS Biyoloji programı</h1>
+<div class="nums" id="nums"></div><div class="tissue" id="tissue"></div><p class="sm" style="color:#f3d3de">Her hücre bir hafta. Blokları bitirdikçe çekirdeği boyanır.</p></div></header>
+<nav aria-label="Bölümler"><a href="#bugun">Bugün</a><a href="#ders">Derslik</a><a href="#test">Seviye testi</a><a href="#takvim">Takvim</a><a href="#kayit">Kayıt ve tekrar</a><a href="#sinav">Sınav ve başvuru</a></nav>
+<main class="band"><div class="in"><p id="net" class="err" role="status"></p>
+<section id="s-bugun"><div id="koc" class="karsila"></div><div class="row sp"><h2 id="dt"></h2><div class="row"><button class="q" id="prev">Önceki gün</button><button class="q" id="today">Bugün</button><button class="q" id="next">Sonraki gün</button></div></div>
+<p id="goal"></p><div id="blocks"></div><div class="row" style="margin-top:16px"><button class="q" id="tired"></button><button class="q" id="satb"></button></div>
+<h2 style="margin-top:36px">Bugün tekrar edilecekler</h2><div id="due"></div></section>
+<section id="s-ders" hidden><div id="derslik"></div></section>
+<section id="s-test" hidden><h2>Seviye testi</h2><div id="quiz"></div></section>
+<section id="s-takvim" hidden><h2 id="wt"></h2><div id="week"></div><h2 style="margin-top:36px">Aylık hedefler</h2><dl>
+<dt>Ocak</dt><dd>Biyokimya, hücre, enzim, solunum, fotosentez, bölünme ve nükleik asitler. Matematikte dört işlemden denkleme. Ay sonu: konu testlerinde %60 doğru.</dd>
+<dt>Şubat</dt><dd>Protein sentezi, kalıtım, biyoteknoloji, sınıflandırma. Problem çözme başlar, Osmanlı ve İnkılap tarihi biter.</dd>
+<dt>Mart</dt><dd>İnsan fizyolojisi ve bitki biyolojisi. Coğrafya ve mevzuat. 19-29 Mart arasında başvuru.</dd>
+<dt>Nisan</dt><dd>Ekoloji ile konular biter. Her pazar süreli deneme, hafta içi deneme yanlışlarının konuları.</dd>
+<dt>Mayıs</dt><dd>Yeni konu yok. Kısa tekrar, uyku düzeni, 8 ve 9 Mayıs sınav.</dd></dl>
+<h2 style="margin-top:36px">Sürenin derslere dağılımı</h2><div id="hours"></div></section>
+<section id="s-kayit" hidden><h2>Çözdüğün soruları kaydet</h2>
+<form id="f"><label>Ders<select id="f-ders"></select></label><label>Konu<input id="f-konu" required maxlength="120"></label><label>Süre (dk)<input id="f-dk" type="number" min="0" max="600" inputmode="numeric"></label><label>Doğru<input id="f-d" type="number" min="0" max="500" required inputmode="numeric"></label><label>Yanlış<input id="f-y" type="number" min="0" max="500" required inputmode="numeric"></label><label>Boş<input id="f-b" type="number" min="0" max="500" required inputmode="numeric"></label>
+<label>Yanlışların ana nedeni<select id="f-h"><option value="">Yanlış yok / belirsiz</option><option>Konu eksikliği</option><option>Kavram yanılgısı</option><option>Dikkat hatası</option><option>İşlem hatası</option><option>Soruyu yanlış yorumlama</option><option>Bilgiyi hatırlayamama</option><option>Zaman yönetimi</option></select></label><button id="save">Kaydet</button></form><p id="fm" role="status"></p>
+<h2 style="margin-top:36px">Son 7 gün</h2><div id="rep"></div><div class="row"><button class="q" id="copy">Haftalık raporu kopyala</button><button class="q" id="csv">Tüm kayıtları CSV olarak kopyala</button></div><p id="cm" role="status"></p><h2 style="margin-top:36px">Yanlış defteri</h2><div id="yanlis"></div><h2 style="margin-top:36px">Kayıtlar</h2><div id="logs"></div></section>
+<section id="s-sinav" hidden><div class="two"><div><h2>Hedef alan: Biyoloji</h2><dl>
+<dt>Biyoloji öğretmenliği: uygun</dt><dd>Biyoloji lisansı, Talim ve Terbiye Kurulu'nun 9 sayılı karar çizelgesinde Biyoloji alanının kaynak programları arasında. <a href="https://ttkb.meb.gov.tr/meb_iys_dosyalar/2025_12/23100922_9_cizelgeveesaslar.pdf">Çizelge, sıra 9</a></dd>
+<dt>Fen Bilimleri: bu yolda uygun görünmüyor</dt><dd>Çizelgede tek kaynak Fen Bilgisi Öğretmenliği (sıra 22). Madde 7/2, ihtiyaç karşılanamazsa biyoloji mezunlarına kapı açıyor; ama Madde 7/A, Akademi alımında Madde 7'nin uygulanmadığını söylüyor. Bu bizim metin yorumumuz. Kesin cevabı il millî eğitim müdürlüğünden veya MEB'den yazılı al.</dd>
+<dt>Pedagojik formasyon: Akademi için aranmıyor</dt><dd>Aynı kararın 7/A maddesi, hazırlık eğitimine alınacaklarda formasyon şartı aranmadığını belirtiyor.</dd>
+<dt>Yaş: duyuruda sınır yok</dt><dd><a href="https://personel.meb.gov.tr/meb_iys_dosyalar/2026_01/09094622_milli_egitim_akademisi_hazirlik_egitimi_basvuru_duyurusu_ocak_20261.pdf">MEB'in Ocak 2026 duyurusundaki</a> dokuz şart arasında yaş yok. 2027 alım duyurusu çıkınca yeniden bakılmalı.</dd></dl></div>
+<div><h2>Tarihler</h2><table><tbody><tr><td>Başvuru<td><b>19-29 Mart 2027</b><tr><td>Geç başvuru<td>6 Nisan 2027<tr><td>AGS<td><b>8 Mayıs Cumartesi</b><br>80 soru, 110 dakika<tr><td>ÖABT<td><b>9 Mayıs Pazar</b><br>50 soru, 70 dakika<tr><td>Sonuç<td>11 Haziran 2027</tbody></table><p class="sm">Tarihler ÖSYM takvimini aktaran <a href="https://www.guncelegitim.com/haber/2027-meb-ags-ve-oabt-takvimi-netlesti-basvurular-19-martta-basliyor-sinavlar-mayista-30242.html">haberden</a>; <a href="https://www.osym.gov.tr/Sayfa/SinavTakvimi">ÖSYM sayfasından</a> da bak. Soru sayısı ve süre <a href="https://dokuman.osym.gov.tr/pdfdokuman/2026/MEB-AGS/kilavuz-agsd03062026.pdf">2026 kılavuzuna</a> göre, 2027 kılavuzu henüz yok. Dört yanlış bir doğruyu götürür.</p></div></div>
+<div class="two" style="margin-top:40px"><div><h2>Bir net en çok Biyolojide kazandırıyor</h2><div id="val"></div><p class="sm">Bir ek netin ağırlıklı standart puana katkısı: 10 ÷ standart sapma × test ağırlığı. Ağırlıklar 2026 kılavuzundan, standart sapmalar <a href="https://kadrom.com/blog/2026-meb-ags-sayisal-bilgiler-ortalama-netler">ÖSYM verisini aktaran siteden</a>. Hesap bize ait; gerçek sınav puanı değildir.</p></div>
+<div><h2>ÖABT Biyolojide 50 sorunun dağılımı</h2><div id="dist"></div><p class="sm">Yaklaşık dağılım, iki ayrı hazırlık sitesinde aynı (<a href="https://sinavtime.com/oabt-konulari-ve-soru-dagilimi">1</a>, <a href="https://ozelekders.com/oabt">2</a>). Kılavuzdaki tabloyu doğrudan okuyamadık. Takvimdeki alt konular bizim sıralamamız.</p></div></div>
+<h2 style="margin-top:40px">Rekabet gerçeği</h2><p>2026'da Biyoloji ÖABT'ye 3.818 kişi girdi, ortalama 22 netti. Biyolojiye Ocak 2026'da 32, Aralık 2026'da 68 kontenjan açıldı. Yani iş ortalamayı geçmek değil, en üstteki küçük gruba girmek. 2027 kontenjanı belli değil.</p><p class="sm">Kaynaklar: <a href="https://kadrom.com/blog/2026-meb-ags-sayisal-bilgiler-ortalama-netler">aday sayısı ve ortalama</a>, <a href="https://personel.meb.gov.tr/meb_iys_dosyalar/2026_01/09094622_milli_egitim_akademisi_hazirlik_egitimi_basvuru_duyurusu_ocak_20261.pdf">32 kontenjan (MEB)</a>, <a href="https://www.milligazete.com.tr/15-bin-ogretmen-atamasi-kontenjan-dagilimi-tam-liste-2026-meb-ags-65-bransin-tam-listesi-basvuru-sartlari-taban-puanlari-ve-atama-takvimi">68 kontenjan (basın)</a>.</p>
+<h2 style="margin-top:40px">Ücretsiz resmî kaynaklarla başla</h2><p><a href="https://tymm.meb.gov.tr/ders-kitaplari">MEB ders kitapları</a> biyoloji temeli için, <a href="https://dokuman.osym.gov.tr/pdfdokuman/2025/MEB-AGS/OABT/biyoloji_testi13072025.pdf">ÖSYM 2025 Biyoloji testi</a> ve <a href="https://dokuman.osym.gov.tr/web/2026/7/2026-meb-ags-ogretmenlik-alan-bilgisi-biyoloji-testi-ve-cevap-anahtari-10-266qx0zq.pdf">2026'dan yayımlanan sorular</a> soru tarzını görmek için, <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.7528.htm">7528 sayılı Kanun</a> mevzuat için. Kitap almadan önce seviye testini bitir.</p></section>
+</div></main>
+<script src="dersler.js"></script><script src="videolar.js"></script><script src="sinif.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=(y,m,d)=>new Date(y,m-1,d,12),key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),parse=k=>D(...k.split('-').map(Number)),add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},diff=(a,b)=>Math.round((a-b)/864e5);
+const now=()=>{const t=new Date();return D(t.getFullYear(),t.getMonth()+1,t.getDate())},long=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}),short=d=>d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+const START=D(2027,1,1),W1=D(2027,1,4),AGS=D(2027,5,8),END=D(2027,5,9);
+// x: çarşamba orta bloğu Eğitim'e ayrılmış hafta (1 Ocak 2027 seviye testi sonucu)
+// g: hedef, b: biyoloji Pzt-Cum, m: matematik Pzt ve Çar, e: eğitim Sal, s: tarih/coğrafya Per, z: Cum
+const WK=[
+{g:'Biyokimya temeli ve dört işlem',b:['Canlıların ortak özellikleri, su, pH ve tamponlar','Karbonhidratlar','Lipitler','Amino asitler ve proteinler','Vitaminler, ATP ve hafta tekrarı'],m:['Doğal ve tam sayılar, işlem önceliği','Bölünebilme, EBOB ve EKOK'],e:'Eğitimin temel kavramları',s:'İslamiyet öncesi Türk devletleri',z:'Sözcükte anlam'},
+{g:'Hücreyi yapısıyla tanı',b:['Prokaryot ve ökaryot hücre','Hücre zarı ve taşıma olayları','Zarlı organeller','Zarsız organeller ve hücre iskeleti','Çekirdek ve hücreler arası bağlantılar'],m:['Kesirler, ondalık sayılar ve rasyonel işlemler','Piaget: bilişsel gelişim dönemleri'],x:1,e:'Gelişim: temel kavramlar ve ilkeler',s:'İlk Müslüman Türk devletleri',z:'Cümlede anlam'},
+{g:'Enerjinin hücredeki yolu',b:['Enzimler ve enzim kinetiği','Glikoliz ve fermantasyon','Krebs döngüsü ve ETS','Fotosentez: ışığa bağlı tepkimeler','Calvin döngüsü, C3, C4, CAM ve kemosentez'],m:['Üslü sayılar','Köklü sayılar'],e:'Gelişim: Vygotsky, Erikson, Kohlberg',s:'Anadolu Selçuklu ve beylikler',z:'Paragrafta ana ve yardımcı düşünce'},
+{g:'Bölünme ve nükleik asitler',b:['Hücre döngüsü ve kontrolü','Mitoz','Mayoz ve mitozla farkları','DNA ve RNA yapısı','DNA eşlenmesi ve onarımı'],m:['Birinci derece denklemler','Oran ve orantı'],e:'Öğrenme: klasik ve edimsel koşullanma',s:'Osmanlı kuruluş ve yükselme',z:'Mevzuat: 1739, 222 ve 7528 sayılı kanunları tanı'},
+{g:'Genden proteine',b:['Transkripsiyon ve RNA işlenmesi','Genetik kod ve translasyon','Prokaryotta gen ifadesi: operon','Ökaryotta gen ifadesi','Mutasyon çeşitleri'],m:['Sayı, kesir ve yaş problemleri','Pekiştirme, ceza ve sönmeyi ayırt etme'],x:1,e:'Öğrenme: sosyal ve bilişsel kuramlar',s:'Osmanlı duraklama, gerileme ve ıslahatlar',z:'Anlatım biçimleri'},
+{g:'Kalıtımın matematiği',b:['Mendel ilkeleri ve çaprazlamalar','Eş baskınlık, çok alellilik ve kan grupları','Bağlı genler ve krossing over','Eşeye bağlı kalıtım ve soyağacı','Popülasyon genetiği: Hardy-Weinberg'],m:['Yüzde, kâr ve zarar problemleri','Öğretim stratejileri'],x:1,e:'Öğretim ilke ve yöntemleri 1',s:'Osmanlı son dönem ve I. Dünya Savaşı',z:'Sözel mantık: sıralama'},
+{g:'Biyoteknoloji ve evrim',b:['Rekombinant DNA ve klonlama','PCR, elektroforez ve dizileme','Evrimin mekanizmaları','Türleşme ve evrim kanıtları','Genetik genel tekrar'],m:['İşçi ve havuz problemleri','Hız problemleri'],e:'Öğretim ilke ve yöntemleri 2',s:'Kurtuluş Savaşı hazırlık dönemi',z:'Sözel mantık: eşleştirme'},
+{g:'Canlılar nasıl sınıflandırılır',b:['Sınıflandırma ilkeleri, virüsler','Bakteri ve arkeler','Protistler ve mantarlar','Bitkiler âlemi','Hayvanlar âlemi'],m:['Kümeler ve mantık','Tablo okuma'],e:'Ölçme: geçerlik ve güvenirlik',s:'Kurtuluş Savaşı cepheler ve antlaşmalar',z:'Mevzuat: Anayasa temel hükümler'},
+{g:'Haberleşen vücut',b:['Hayvansal dokular','Nöron ve impuls iletimi','Sinir sistemi bölümleri','Duyu organları','Endokrin sistem'],m:['Grafik yorumlama','Ortalama, medyan, mod'],e:'Ölçme: istatistik ve değerlendirme türleri',s:'Atatürk ilkeleri ve inkılaplar',z:'Mevzuat: Anayasa eğitim hükümleri'},
+{g:'Dolaşan ve savunan vücut',b:['Kalp ve damarlar','Kan, pıhtılaşma ve lenf','Bağışıklık sistemi','Solunum sistemi','Gaz taşınması ve asit-baz dengesi'],m:['Permütasyon ve kombinasyon','Olasılık'],e:'Program okuryazarlığı',s:'Çağdaş Türk ve dünya tarihi',z:'Mevzuat: 1739 sayılı Kanun'},
+{g:'Beslenen ve arınan vücut',b:['Sindirim sistemi','Boşaltım ve böbrek fizyolojisi','Kas ve iskelet sistemi','Üreme sistemi','Embriyonik gelişim'],m:['Sayısal mantık: diziler ve örüntüler','Sayısal mantık: şekil ve tablo'],e:'Sınıf yönetimi',s:'Türkiye konumu ve yer şekilleri',z:'Mevzuat: 222 sayılı Kanun'},
+{g:'Bitki biyolojisi',b:['Bitkisel dokular','Kök, gövde ve yaprak','Su ve besin taşınması','Bitki hormonları ve hareketler','Bitkilerde üreme ve gelişme'],m:['Karma problem tekrarı','Karma mantık tekrarı'],e:'Rehberlik',s:'Türkiye iklimi, toprak ve bitki örtüsü',z:'Mevzuat: 7528 sayılı Kanun'},
+{g:'Ekolojiyle konular biter',b:['Ekosistem ve enerji akışı','Madde döngüleri','Popülasyon ekolojisi','Komünite ekolojisi ve süksesyon','Biyomlar, çevre sorunları ve koruma'],m:['Eksik konu tamamlama','Süreli sayısal test'],e:'Öğretim teknolojileri ve Maarif Modeli',s:'Türkiye nüfus, tarım, sanayi ve ulaşım',z:'Mevzuat: insan hakları hukuku'},
+{g:'İlk tam denemeler',b:['Hücre: yanlış çıkan alt konular','Metabolizma tekrarı','Genetik: yanlış çıkan alt konular','İnsan fizyolojisi tekrarı','Karma biyoloji testi, 40 soru'],m:['Yanlış çıkan problem tipleri','Süreli sayısal test'],e:'Türk Millî Eğitim Sistemi yapısı',s:'Tarih genel tekrar',z:'Mevzuat genel tekrar'},
+{g:'Zayıf konuya yüklen',b:['İnsan fizyolojisi: hormon ve böbrek','İnsan fizyolojisi: dolaşım ve bağışıklık','Bitki biyolojisi tekrarı','Ekoloji ve sınıflandırma tekrarı','Karma biyoloji testi, 50 soru süreli'],m:['Yanlış çıkan problem tipleri','Süreli sayısal test'],e:'Gelişim ve öğrenme tekrarı',s:'Coğrafya genel tekrar',z:'Sözel mantık tekrarı'},
+{g:'Sınav temposu',b:['Son denemedeki en zayıf konu','Genetik problemleri','Son denemedeki ikinci zayıf konu','Şekil ve grafik yorumlama soruları','Karma biyoloji testi, 50 soru süreli'],m:['Süreli sayısal test','Yanlış analizi'],e:'Öğretim yöntemleri ve ölçme tekrarı',s:'İnkılap tarihi tekrarı',z:'Mevzuat: madde eşleştirme'},
+{g:'Son prova',b:['Hücre ve metabolizma hızlı tekrar','Genetik hızlı tekrar','İnsan fizyolojisi hızlı tekrar','Bitki, ekoloji, sınıflandırma hızlı tekrar','Hata günlüğündeki biyoloji soruları'],m:['Hata günlüğündeki matematik soruları','Kısa süreli test'],e:'Eğitim bilimleri hızlı tekrar',s:'Tarih ve coğrafya hızlı tekrar',z:'Mevzuat hızlı tekrar'}];
+const SUN=['Haftanın karma testi, 40 soru','Haftanın karma testi, 40 soru','Haftanın karma testi, 40 soru','Ocak değerlendirme testi, 60 soru','Haftanın karma testi, 40 soru','Haftanın karma testi, 40 soru','Haftanın karma testi, 40 soru','Şubat değerlendirme testi, 60 soru','Haftanın karma testi, 40 soru','Haftanın karma testi, 40 soru','Yarım AGS denemesi, 40 soru','ÖABT Biyoloji denemesi, 50 soru','ÖSYM 2025 Biyoloji testi'];
+const ODAK=[...Array(3).fill('Zayıf nokta: enzim ve metabolizma, 10 soru'),...Array(4).fill('Zayıf nokta: çaprazlama, mRNA ve mayoz, 10 soru'),'Zayıf nokta: mantar ve hayvan ayrımı, 10 soru',...Array(3).fill('Zayıf nokta: hormon ve böbrek, 10 soru'),'Zayıf nokta: ksilem ve floem, 10 soru','Genetik ve insan fizyolojisi karma, 10 soru'];
+const last=[['Biyoloji','Hata günlüğünden biyoloji tekrarı',50],['Eğitim','Eğitim ve mevzuat kartları',50],['Matematik','Formül ve problem tipleri tekrarı',40],['Biyoloji','Yalnızca en sık unuttuğun 10 kavram',30],['Hazırlık','Giriş belgesi, kimlik, yol ve uyku',20]];
+const wkOf=d=>{const n=diff(d,W1);return n<0?0:Math.floor(n/7)+1};
+let S={days:{},logs:[],sat:0,ans:[]},db=null,ready=false,cur=now()<START?START:now()>END?END:now(),sel=null,tab='bugun',reveal=false;
+const offSat=d=>(wkOf(d)%2===1)===(S.sat===0);
+function plan(d,tired){const w=wkOf(d),g=(d.getDay()+6)%7;
+ if(d<START||d>END)return[];
+ if(key(d)==='2027-05-08')return[['AGS','AGS sınavı: 80 soru, 110 dakika',110]];
+ if(key(d)==='2027-05-09')return[['Biyoloji','ÖABT Biyoloji: 50 soru, 70 dakika',70]];
+ if(w===0)return[[['Hazırlık','Seviye testini çöz',35]],[['Tekrar','Seviye testindeki yanlış ve boşları incele',30],['Biyoloji','MEB 9. sınıf kitabında ilk üniteye göz at',40]],[['Hazırlık','Çalışma yerini ve defterlerini hazırla',30],['Biyoloji','Canlıların ortak özelliklerini oku',40]]][g-4];
+ if(w===18)return[last[g]];
+ const k=WK[w-1],deneme=w>13;let r;
+ if(g<5){const mid=[['Matematik',k.m[0]],['Eğitim',k.e],[k.x?'Eğitim':'Matematik',k.m[1]],[w<11?'Tarih':w<14||w===15?'Coğrafya':'Tarih',k.s],[k.z.startsWith('Mevzuat')?'Mevzuat':'Türkçe',k.z.replace('Mevzuat: ','')]][g];
+  r=[['Biyoloji',k.b[g],50],[...mid,50],['Tekrar','10 biyoloji, 5 paragraf sorusu ve günün tekrarları',30]];}
+ else if(g===5)r=offSat(d)?[['Biyoloji','Haftanın konularından 45 soru',60],['Matematik','Haftanın konularından 15 soru',30],['Eğitim','Haftanın konusu: 35 soru ve yanlışlar',60],['Tekrar','Geciken konulardan en önemlisi',50]]:[['Türkçe','10 paragraf sorusu',20],['Tekrar','Günün tekrarları',20]];
+ else r=deneme?[['AGS','Süreli AGS denemesi, 80 soru',110],['Biyoloji','Süreli ÖABT Biyoloji denemesi, 50 soru',70],['Tekrar','Yanlış analizi ve kayıt',50]]:[['Tekrar','Haftayı kitaba bakmadan anlat, sonra kontrol et',50],['Deneme',SUN[w-1],70],['Tekrar','Yanlış analizi ve kayıt',40],['Biyoloji',ODAK[w-1],30]];
+ if(tired)r=g<5?[[r[0][0],r[0][1]+' (yalnızca ana fikir)',25],['Tekrar','Günün tekrarları',15]]:[['Tekrar','Günün tekrarları ve 10 soru',30]];
+ const t=key(d);if(t==='2027-03-19')r.push(['Hazırlık','AGS ve ÖABT başvurunu yap, son gün 29 Mart',15]);if(t==='2027-03-26')r.push(['Hazırlık','Başvurunu ve ödemeni kontrol et',10]);
+ return r;}
+const dd=k=>S.days[k]||{},blocks=d=>plan(d,dd(key(d)).tired).map((b,i)=>({id:(dd(key(d)).tired?'t':'b')+i,ders:b[0],konu:b[1],dk:b[2]}));
+const wdays=w=>w===0?[0,1,2].map(i=>add(START,i)):[0,1,2,3,4,5,6].map(i=>add(W1,(w-1)*7+i));
+const share=w=>{let a=0,b=0;wdays(w).forEach(d=>blocks(d).forEach(x=>{b+=x.dk;if(dd(key(d)).done?.[x.id])a+=x.dk}));return b?a/b:0};
+const INT=[1,3,7,14,30],due=l=>l.rep&&l.rep.n<INT.length?key(add(parse(l.rep.base),INT[l.rep.n])):null;
+// kayıt
+const q={};function put(path,data){if(!db)return;q[path]=(q[path]||Promise.resolve()).then(()=>db.doc(path).set(data)).catch(()=>{$('net').textContent='Son değişiklik kaydedilemedi. Bağlantını kontrol edip yeniden dene.'})}
+let sinif;const clone=o=>JSON.parse(JSON.stringify(o));
+function head(){const n=diff(AGS,now());let all=0;for(let w=0;w<=18;w++)wdays(w).forEach(d=>{if(d>=now()&&d<AGS)all+=blocks(d).reduce((a,x)=>a+x.dk,0)});
+ const done=Object.keys(S.days).reduce((a,k)=>a+blocks(parse(k)).reduce((s,x)=>s+(dd(k).done?.[x.id]?x.dk:0),0),0);
+ $('nums').innerHTML=[[Math.max(n,0)+' gün',"AGS'ye kalan"],[Math.round(all/60)+' saat','planda kalan çalışma'],[(done/60).toLocaleString('tr-TR',{maximumFractionDigits:1})+' saat','tamamladığın']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ const c=wkOf(now());$('tissue').innerHTML=Array.from({length:18},(_,i)=>i+1).map(w=>{const p=Math.round(share(w)*100);return`<button class="cell${w===c?' now':''}" data-w="${w}" aria-label="${w}. hafta, yüzde ${p} tamam"><i style="background:linear-gradient(0deg,#4a2a82 ${p}%,transparent ${p}%)"></i>${w}. hafta</button>`}).join('')}
+function day(){const k=key(cur),t=dd(k).tired,B=blocks(cur),w=wkOf(cur),sum=B.reduce((a,x)=>a+x.dk,0);
+ $('dt').textContent=long(cur);$('goal').textContent=(w===0?'Hazırlık günleri':w===18?'Sınav haftası':w+'. hafta: '+WK[w-1].g)+'. Toplam '+sum+' dakika.';
+ let m=19*60+30;$('blocks').innerHTML=B.map(x=>{const at=cur.getDay()%6&&w&&!(w===18)?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} · `:'';m+=x.dk+10;const on=!!dd(k).done?.[x.id];return`<div class="blk${on?' on':''}"><input type="checkbox" id="c-${x.id}" data-b="${x.id}" ${on?'checked':''} ${ready?'':'disabled'} aria-label="${esc(x.konu)} tamamlandı"><div><h3>${esc(x.konu)}</h3><p>${at}${x.ders} · ${x.dk} dakika</p>${sinif?.dersId(cur,x.id)?`<p>${sinif.vkisa(sinif.dersId(cur,x.id))}</p>`:''}</div>${x.ders==='Hazırlık'?(x.konu.startsWith('Seviye')?'<button class="q" data-go="test">Teste git</button>':''):sinif.dersId(cur,x.id)?`<button data-ders="${sinif.dersId(cur,x.id)}">Derse gir</button>`:`<button class="q" data-log="${x.id}">Soru sonucu gir</button>`}</div>`}).join('');
+ $('tired').textContent=t?'Normal programa dön':'Çok yorgunum, kısa program ver';$('tired').hidden=w===0||w===18;$('tired').disabled=!ready;
+ const sat=cur.getDay()===6&&w>0&&w<18;$('satb').hidden=!sat;$('satb').disabled=!ready;if(sat)$('satb').textContent=offSat(cur)?'Bu cumartesi çalışıyorum':'Bu cumartesi tatilim';
+ $('prev').disabled=cur<=START;$('next').disabled=cur>=END;
+ const L=S.logs.filter(l=>{const x=due(l);return x&&x<=key(now())}).sort((a,b)=>due(a)<due(b)?-1:1).slice(0,6);
+ $('due').innerHTML=L.length?L.map(l=>`<div class="blk" style="grid-template-columns:minmax(0,1fr) auto"><div><h3>${esc(l.konu)}</h3><p>${esc(l.ders)} · ${l.rep.n+1}. tekrar. Önce bakmadan anlat.</p></div><div class="row"><button data-ok="${esc(l.id)}">Hatırladım</button><button class="q" data-no="${esc(l.id)}">Unutmuşum</button></div></div>`).join(''):'<p>Bekleyen tekrar yok. Bir konunun soru sonucunu girdiğinde 1, 3, 7, 14 ve 30 gün sonraya tekrarı burada çıkar.</p>'}
+function week(){const w=sel??Math.min(Math.max(wkOf(now()),1),18),W=wdays(w);$('wt').textContent=w+'. hafta: '+(w===18?'Sınav haftası':WK[w-1].g);
+ $('week').innerHTML=`<p>${short(W[0])} - ${short(W[6])}. Başka hafta için yukarıdaki hücrelere dokun.</p><div class="scroll"><table><tbody>${W.map(d=>`<tr><td style="width:30%"><b>${long(d)}</b><br><button class="q" data-day="${key(d)}">Aç</button></td><td>${blocks(d).map(x=>`${dd(key(d)).done?.[x.id]?'✓ ':''}${esc(x.konu)} <span class="sm">${x.ders}, ${x.dk} dk</span>`).join('<br>')||'Dinlenme'}</td></tr>`).join('')}</tbody></table></div>`;
+ const h={};for(let i=1;i<=17;i++)wdays(i).forEach(d=>plan(d).forEach(x=>{h[x[0]]=(h[x[0]]||0)+x[2]}));const e=Object.entries(h).sort((a,b)=>b[1]-a[1]),mx=e[0][1];$('hours').innerHTML=e.map(([k,v])=>`<div class="bar"><span>${k}</span><div><i style="width:${v/mx*100}%"></i></div><b>${Math.round(v/60)} sa</b></div>`).join('')}
+const net=l=>l.d-l.y/4,f1=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2}),DERS=['Biyoloji','Matematik','Türkçe','Tarih','Coğrafya','Eğitim','Mevzuat','AGS','Deneme','Tekrar'];
+function report(){const a=key(add(now(),-6)),L=S.logs.filter(l=>l.tarih>=a),g={};L.forEach(l=>{const o=g[l.ders]??={d:0,y:0,b:0,dk:0};o.d+=l.d;o.y+=l.y;o.b+=l.b;o.dk+=l.dk||0});
+ let p=0,c=0;for(let i=-6;i<=0;i++){const d=add(now(),i);blocks(d).forEach(x=>{p+=x.dk;if(dd(key(d)).done?.[x.id])c+=x.dk})}const h={};L.forEach(l=>{if(l.hata)h[l.hata]=(h[l.hata]||0)+l.y});return{g,p,c,h:Object.entries(h).sort((x,y)=>y[1]-x[1])}}
+function log(){const r=report(),E=Object.entries(r.g);$('rep').innerHTML=`<p>Planlanan ${r.p} dakikanın ${r.c} dakikası tamamlandı.${r.h[0]?' En sık hata nedeni: '+esc(r.h[0][0].toLocaleLowerCase('tr'))+'.':''}</p>`+(E.length?`<table><thead><tr><th>Ders<th>D / Y / B<th>Net<th>Başarı</thead><tbody>${E.map(([k,o])=>`<tr><td>${esc(k)}<td>${o.d} / ${o.y} / ${o.b}<td>${f1(net(o))}<td>%${Math.round(o.d/Math.max(o.d+o.y+o.b,1)*100)}`).join('')}</tbody></table>`:'<p>Bu hafta henüz soru kaydı yok.</p>');
+ $('logs').innerHTML=S.logs.length?[...S.logs].sort((a,b)=>b.at-a.at).slice(0,60).map(l=>`<div class="blk" style="grid-template-columns:minmax(0,1fr) auto"><div><h3>${esc(l.konu)}</h3><p>${short(parse(l.tarih))} · ${esc(l.ders)} · ${l.d} doğru, ${l.y} yanlış, ${l.b} boş · ${f1(net(l))} net${l.hata?' · '+esc(l.hata):''}</p></div><button class="q" data-del="${esc(l.id)}">Sil</button></div>`).join(''):'<p>İlk kaydını yukarıdan gir.</p>';$('save').disabled=!ready}
+const Q=[
+['Biyoloji','Ökaryot hücrede oksijenli solunumla ATP üretiminin büyük bölümü hangi organelde gerçekleşir?',['Lizozom','Golgi aygıtı','Ribozom','Mitokondri','Peroksizom'],3,'Krebs döngüsü ve elektron taşıma sistemi mitokondridedir.'],
+['Biyoloji','Enzimler bir tepkimeyi nasıl hızlandırır?',['Aktivasyon enerjisini düşürerek','Tepkimenin dengesini değiştirerek','Ortam sıcaklığını artırarak','Ürün enerjisini yükselterek','Tepkimede tükenerek'],0,'Enzim aktivasyon enerjisini düşürür, dengeyi değiştirmez ve tükenmez.'],
+['Biyoloji',"Kalıp DNA zinciri 3'-TAC GGA-5' ise sentezlenen mRNA hangisidir?",["5'-TAC GGA-3'","5'-ATG CCT-3'","5'-AUG CCU-3'","5'-UAC GGA-3'","5'-AUG GGU-3'"],2,'RNA\'da T yerine U bulunur: TAC→AUG, GGA→CCU.'],
+['Biyoloji','Aa × Aa çaprazlamasında çekinik fenotipli yavru olasılığı kaçtır?',['0','1/4','1/2','3/4','1'],1,'AA, Aa, Aa, aa dağılımında yalnızca aa çekiniktir.'],
+['Biyoloji','Krossing over hangi evrede gerçekleşir?',['Mitoz profaz','Mayoz metafaz II','Mayoz anafaz I','Mitoz telofaz','Mayoz profaz I'],4,'Homolog kromozomlar profaz I\'de sinaps yapar ve parça değiştirir.'],
+['Biyoloji','Gram boyamada bakterilerin farklı renk almasının temel nedeni nedir?',['Ribozom büyüklüğü','Hücre duvarı yapısındaki fark','Kamçı sayısı','DNA miktarı','Solunum tipi'],1,'Gram pozitiflerde kalın peptidoglikan tabaka kristal viyole-iyot kompleksini tutar.'],
+['Biyoloji','Yemekten sonra insülin salgısının artması neye yol açar?',['Karaciğerde glikojen yıkımının artmasına','Kan glikozunun yükselmesine','Yağ yıkımının hızlanmasına','Kas ve karaciğerde glikojen sentezinin artmasına','Glukagon etkisinin güçlenmesine'],3,'İnsülin glikozun hücreye alınmasını ve glikojen olarak depolanmasını artırır.'],
+['Biyoloji','ADH salgısı artarsa böbrekte ne olur?',['Toplayıcı kanaldan su geri emilimi artar','İdrar hacmi artar','Glikoz geri emilimi durur','Süzülme tamamen durur','İdrar daha seyreltik olur'],0,'ADH toplayıcı kanalın su geçirgenliğini artırır; idrar azalır ve yoğunlaşır.'],
+['Biyoloji','Ksilem için hangisi doğrudur?',['Fotosentez ürünlerini taşır','Olgun iletim elemanları canlıdır','Su ve mineralleri kökten yukarı taşır','Yalnızca yaprakta bulunur','Taşıma iki yönlüdür'],2,'Olgun trake ve trakeitler cansızdır; organik besini floem taşır.'],
+['Biyoloji','Bir besin zincirinde üst basamaklara çıkıldıkça aktarılan enerji neden azalır?',['Üretici sayısı arttığı için','Enerjinin çoğu solunumda ısı olarak kaybolduğu için','Ayrıştırıcılar çalışmadığı için','Madde döngüsü durduğu için','Canlılar küçüldüğü için'],1,'Her basamakta yaklaşık onda biri aktarılır; kalanın çoğu ısıya dönüşür.'],
+['Biyoloji','Hücre duvarında kitin bulunan, ökaryot ve heterotrof canlılar hangi gruptadır?',['Bitkiler','Bakteriler','Arkeler','Hayvanlar','Mantarlar'],4,'Kitinli duvar ve emilimle beslenme mantarların ayırt edici özelliğidir.'],
+['Biyoloji','Bitkilerde fotosentezle açığa çıkan O₂ hangi molekülden gelir?',['CO₂','Glikoz','H₂O','ATP','NADPH'],2,'Işığa bağlı tepkimelerde suyun fotolizi oksijeni açığa çıkarır.'],
+['Matematik','3/4 − 1/6 işleminin sonucu kaçtır?',['2/10','1/3','5/12','7/12','2/3'],3,'Payda 12: 9/12 − 2/12 = 7/12.'],
+['Matematik','240 TL\'lik ürün %25 indirimle kaç TL olur?',['180','190','200','210','215'],0,'240\'ın dörtte biri 60; 240 − 60 = 180.'],
+['Matematik','3(x − 2) = 2x + 5 ise x kaçtır?',['1','3','7','9','11'],4,'3x − 6 = 2x + 5, buradan x = 11.'],
+['Matematik','Bir işi A 6, B 12 günde bitiriyor. Birlikte kaç günde bitirirler?',['3','4','5','8','9'],1,'1/6 + 1/12 = 3/12 = 1/4, yani 4 gün.'],
+['Türkçe','"Düzenli okumak yalnızca bilgi kazandırmaz; insanın dikkatini toplamasını, olaylara başka açılardan bakmasını da sağlar." Cümlesinde asıl vurgulanan nedir?',['Okumanın zaman aldığı','Bilginin önemsizliği','Okumanın bilgi dışında da yarar sağladığı','Dikkatsizliğin nedenleri','Her kitabın okunması gerektiği'],2,'"Yalnızca... değil, ... da" yapısı ek yararları vurgular.'],
+['Türkçe','"Ağır" sözcüğü hangisinde mecaz anlamda kullanılmıştır?',['Ağır koliyi taşıdı.','Bana ağır sözler söyledi.','Bu taş çok ağır.','Ağır çantayı bıraktı.','Dolap masadan ağır.'],1,'Söz için "ağır", kırıcı anlamında mecazdır.'],
+['Türkçe','Ali, Burak, Can ve Deniz sıradadır. Ali, Burak\'ın hemen önündedir. Can en sondadır. Deniz en başta değildir. Üçüncü sırada kim vardır?',['Ali','Burak','Can','Deniz','Belirlenemez'],3,'Tek dizilim: Ali, Burak, Deniz, Can.'],
+['Tarih','"Milletin istiklalini yine milletin azim ve kararı kurtaracaktır." ifadesi hangi belgede yer alır?',['Amasya Genelgesi','Sevr Antlaşması','Mudanya Ateşkesi','Lozan Antlaşması','Tekâlif-i Milliye'],0,'Millî egemenlik fikri Amasya Genelgesi\'nde açıkça dile getirilir.'],
+['Tarih','Anadolu\'nun Türklere açılmasında dönüm noktası sayılan 1071 tarihli savaş hangisidir?',['Dandanakan','Miryokefalon','Kösedağ','Ankara','Malazgirt'],4,'Dandanakan 1040, Miryokefalon 1176, Kösedağ 1243, Ankara 1402.'],
+['Coğrafya','Doğu Karadeniz kıyısının çok yağış almasında hangisi en etkilidir?',['Denizden uzak olması','Kıyıya paralel dağların nemli havayı yükseltmesi','Alçak düzlüklerin geniş olması','Karasal iklim görülmesi','Güney rüzgârlarının kuru olması'],1,'Nemli hava yamaçta yükselip soğur ve yamaç yağışı bırakır.'],
+['Eğitim','Ödevini bitiren öğrencinin, sevmediği temizlik görevinden muaf tutulması ve ödev yapmasının artması neye örnektir?',['Birinci tip ceza','Sönme','Olumsuz pekiştirme','Olumlu pekiştirme','Genelleme'],2,'İstenmeyen uyarıcı kaldırılıyor ve davranış artıyor.'],
+['Eğitim','Piaget\'ye göre korunum hangi dönemde kazanılır?',['Duyusal-motor','Sembolik','Sezgisel','Somut işlemler','Doğum öncesi'],3,'Çocuk, miktarın şekil değişse de aynı kaldığını bu dönemde kavrar.'],
+['Eğitim','Ders sürerken öğrenme eksiklerini belirleyip gidermek için yapılan değerlendirme hangisidir?',['Biçimlendirici','Düzey belirleyici','Seçme amaçlı','Yerleştirme amaçlı','Mezuniyet amaçlı'],0,'Biçimlendirici değerlendirme süreci izler ve geri bildirim verir.'],
+['Mevzuat','1739 sayılı Kanun hangisidir?',['İlköğretim ve Eğitim Kanunu','Devlet Memurları Kanunu','Özel Öğretim Kurumları Kanunu','Öğretmenlik Mesleği Kanunu','Millî Eğitim Temel Kanunu'],4,'222 İlköğretim ve Eğitim, 7528 Öğretmenlik Mesleği Kanunu\'dur.']];
+function quiz(){const n=S.ans.length-(reveal?1:0),el=$('quiz');
+ if(!S.ans.length&&!S.begun){el.innerHTML='<p>26 soru, yaklaşık 35 dakika. Sorular tek tek gelir, her cevaptan sonra açıklaması çıkar. Bilmiyorsan tahmin etme, "Bilmiyorum" seç. Sonuç hangi derse daha çok zaman ayıracağımızı belirler. Sorular özgündür, çıkmış soru değildir.</p><button id="go">Teste başla</button>';$('go').disabled=!ready;return}
+ if(n>=Q.length){const g={};Q.forEach((x,i)=>{const o=g[x[0]]??={d:0,y:0,b:0};S.ans[i]<0?o.b++:S.ans[i]===x[3]?o.d++:o.y++});const E=Object.entries(g);
+  el.innerHTML=`<p>Test bitti. ${E.reduce((a,x)=>a+x[1].d,0)} doğru, ${E.reduce((a,x)=>a+x[1].y,0)} yanlış, ${E.reduce((a,x)=>a+x[1].b,0)} boş.</p>${E.map(([k,o])=>{const t=o.d+o.y+o.b;return`<div class="bar"><span>${k}</span><div><i style="width:${o.d/t*100}%"></i></div><b>${o.d}/${t}</b></div>`}).join('')}<div class="note"><p>${S.misafir?'Az soruluk derslerde bu yalnızca ilk işarettir. Program sonucuna göre kendiliğinden değişmez; düşük çıkan derslere kendin daha çok zaman ayır.':'Program 1 Ocak sonucuna göre düzenlendi. Az soruluk derslerde bu yalnızca ilk işarettir. Testi yeniden çözersen sohbete yaz.'}</p></div><h3 style="margin-top:24px">Yanlış ve boşların açıklamaları</h3>${Q.map((x,i)=>S.ans[i]===x[3]?'':`<details><summary>${i+1}. ${esc(x[1])} <span class="sm">${x[0]}, ${S.ans[i]<0?'boş':'yanlış'}</span></summary>${S.ans[i]<0?'':`<p>Senin cevabın: ${esc(x[2][S.ans[i]])}</p>`}<p><b>Doğrusu: ${esc(x[2][x[3]])}</b></p><p>${esc(x[4])}</p></details>`).join('')}<button class="q" id="again">Testi baştan çöz</button>`;return}
+ const x=Q[n],a=S.ans[n];el.innerHTML=`<p class="sm">Soru ${n+1} / ${Q.length} · ${x[0]}</p><h3 style="max-width:60ch;line-height:1.35">${esc(x[1])}</h3>${x[2].map((o,i)=>`<button class="opt${reveal?(i===x[3]?' r':i===a?' x':''):''}" data-a="${i}" ${reveal||!ready?'disabled':''}>${'ABCDE'[i]}) ${esc(o)}</button>`).join('')}${reveal?`<div class="note" role="status"><p><b>${a<0?'Boş bıraktın.':a===x[3]?'Doğru.':'Yanlış.'}</b> Cevap ${'ABCDE'[x[3]]}. ${esc(x[4])}</p></div><button id="nx">${n+1<Q.length?'Sonraki soru':'Sonucu gör'}</button>`:`<button class="q" data-a="-1" ${ready?'':'disabled'}>Bilmiyorum</button>`}`}
+function facts(){const v=[['Biyoloji',50,12.2],['Tarih',7.5,2.1],['Sözel',10,3.2],['Coğrafya',5,1.7],['Sayısal',10,3.9],['Mevzuat',5,2.4],['Eğitim',12.5,6.3]].map(([k,w,s])=>[k,10/s*w/100]);$('val').innerHTML=v.sort((a,b)=>b[1]-a[1]).map(([k,x])=>`<div class="bar"><span>${k}</span><div><i style="width:${x/v[0][1]*100}%"></i></div><b>${f1(Math.round(x*100)/100)}</b></div>`).join('');
+ $('dist').innerHTML=[['İnsan ve hayvan',14],['Hücre, metabolizma',10],['Genetik',10],['Bitki',6],['Ekoloji',6],['Sınıflandırma',4]].map(([k,x])=>`<div class="bar"><span>${k}</span><div><i style="width:${x/14*100}%"></i></div><b>${x}</b></div>`).join('')}
+function all(){head();day();week();log();quiz();sinif.koc(S.logs.filter(l=>{const x=due(l);return x&&x<=key(now())}).length);sinif.yenile()}
+const TABS=['bugun','ders','test','takvim','kayit','sinav'];
+function show(t,scroll){tab=TABS.includes(t)?t:'bugun';if(tab!=='ders')sinif.sus();TABS.forEach(x=>$('s-'+x).hidden=x!==tab);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(scroll)document.querySelector('main').scrollIntoView()}
+const go=t=>{if(location.hash==='#'+t)show(t,true);else location.hash=t};addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+const saveDay=(k,o)=>{S.days[k]=o;put('days/'+k,o)},saveTest=()=>put('meta/test',{ans:S.ans,at:Date.now(),finished:S.ans.length===Q.length});
+document.addEventListener('change',e=>{const b=e.target.dataset?.b;if(!b||!ready)return;const k=key(cur),o=clone(dd(k));o.done={...o.done,[b]:e.target.checked};saveDay(k,o);e.target.closest('.blk').classList.toggle('on',e.target.checked);head();week();log()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const s=t.dataset;
+ if(s.w){sel=+s.w;week();go('takvim')}
+ else if(s.day){cur=parse(s.day);day();go('bugun')}
+ else if(s.go)go(s.go)
+ else if(s.log){const x=blocks(cur).find(b=>b.id===s.log);$('f-ders').value=DERS.includes(x.ders)?x.ders:'Tekrar';$('f-konu').value=x.konu;$('f-dk').value=x.dk;go('kayit');$('f-d').focus()}
+ else if(s.ok||s.no){const l=S.logs.find(z=>z.id===(s.ok||s.no));l.rep=s.ok?{n:l.rep.n+1,base:l.rep.base}:{n:0,base:key(now())};if(s.ok&&due(l)&&due(l)<=key(now()))l.rep.base=key(add(now(),-INT[l.rep.n-1]));const{id,...o}=l;put('logs/'+id,clone(o));day()}
+ else if(s.del){if(t.textContent==='Sil'){t.textContent='Emin misin?';return}S.logs=S.logs.filter(l=>l.id!==s.del);db?.doc('logs/'+s.del).delete().catch(()=>{$('net').textContent='Kayıt silinemedi.'});all()}
+ else if(s.a!==undefined&&ready&&!reveal){S.ans=[...S.ans,+s.a];reveal=true;saveTest();quiz()}
+ else if(t.id==='nx'){reveal=false;quiz()}
+ else if(t.id==='go'){S.begun=true;quiz()}
+ else if(t.id==='again'){if(t.textContent.startsWith('Testi')){t.textContent='Eski sonuç silinsin mi? Evet, baştan başla';return}S.ans=[];S.begun=true;reveal=false;saveTest();quiz()}
+ else if(t.id==='prev'||t.id==='next'){cur=add(cur,t.id==='next'?1:-1);day()}
+ else if(t.id==='today'){cur=now()<START?START:now()>END?END:now();day()}
+ else if(t.id==='tired'){const k=key(cur),o=clone(dd(k));o.tired=!o.tired;saveDay(k,o);all()}
+ else if(t.id==='satb'){S.sat=S.sat?0:1;put('meta/settings',{sat:S.sat});all()}
+ else if(t.id==='copy'){const r=report();cp(`Haftalık rapor, ${short(add(now(),-6))} - ${short(now())}\nPlan: ${r.p} dk, tamamlanan: ${r.c} dk\n`+Object.entries(r.g).map(([k,o])=>`${k}: ${o.d} doğru, ${o.y} yanlış, ${o.b} boş, ${f1(net(o))} net`).join('\n')+(r.h.length?'\nHata nedenleri: '+r.h.map(x=>x[0]+' ('+x[1]+')').join(', '):''))}
+ else if(t.id==='csv')cp('Tarih;Ders;Konu;Süre;Çözülen;Doğru;Yanlış;Boş;Net;Başarı %;Hata nedeni;Sonraki tekrar\n'+S.logs.map(l=>{const n=l.d+l.y+l.b;return[l.tarih,l.ders,'"'+(/^[=+\-@]/.test(l.konu)?"'":'')+l.konu.replace(/"/g,'""')+'"',l.dk,n,l.d,l.y,l.b,String(net(l)).replace('.',','),Math.round(l.d/Math.max(n,1)*100),l.hata,due(l)||''].join(';')}).join('\n'))});
+const cp=s=>navigator.clipboard.writeText(s).then(()=>$('cm').textContent='Kopyalandı.',()=>$('cm').textContent='Kopyalanamadı. Tarayıcı izin vermedi.');
+$('f').addEventListener('submit',e=>{e.preventDefault();if(!ready)return;const n=i=>Math.max(0,Math.round(+$(i).value||0)),o={tarih:key(now()),at:Date.now(),ders:$('f-ders').value,konu:$('f-konu').value.trim(),dk:n('f-dk'),d:n('f-d'),y:n('f-y'),b:n('f-b'),hata:$('f-h').value,rep:{n:0,base:key(now())}};if(!o.konu||!(o.d+o.y+o.b)){$('fm').textContent='Konu ve en az bir soru gir.';return}
+ const id='l'+o.at;S.logs.push({...o,id});put('logs/'+id,o);const p=Math.round(o.d/(o.d+o.y+o.b)*100);$('fm').textContent=`Kaydedildi: ${f1(net(o))} net, %${p} doğru. `+(p<60?'Bu konu oturmamış, yarınki tekrarda önce konuyu yeniden çalış.':'İlk tekrar yarın.');$('f').reset();all()});
+$('f-ders').innerHTML=DERS.map(x=>`<option>${x}</option>`).join('');
+sinif=sinifKur({$,esc,S,put,key,now,parse,add,WK,W1,go,isReady:()=>ready,blocks,dd,saveDay,all,net,f1,clone});
+const FI=['f-ders','f-konu','f-dk','f-d','f-y','f-b','f-h'];window.claude?.hot?.snapshot?.(()=>({f:FI.map(i=>$(i).value),c:key(cur),sel,reveal,begun:S.begun,ders:sinif.durum()}));
+function boot(h){if(h?.f){FI.forEach((i,n)=>$(i).value=h.f[n]);cur=parse(h.c);sel=h.sel;reveal=!!h.reveal;S.begun=h.begun}facts();all();sinif.geri(h?.ders);sinif.bagla();show(location.hash.slice(1));connect()}
+// Ziyaretçi kaydı: sayfanın sahibi olmayanlar için yalnızca kendi tarayıcısında durur.
+function yerel(){const K='ags-biyoloji-kayit';let D={},kalici=true;const say=()=>{localStorage.setItem(K,JSON.stringify(D))};try{D=JSON.parse(localStorage.getItem(K)||'{}')||{};say()}catch{kalici=false}
+ const L=[],snap=c=>({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),exists:true,data:()=>D[k]})),metadata:{fromCache:false}}),yaz=p=>{if(kalici)say();const c=p.split('/')[0];L.forEach(([x,f])=>x===c&&f(snap(c)))};
+ return{kalici,doc:p=>({set:async d=>{D[p]=JSON.parse(JSON.stringify(d));yaz(p)},delete:async()=>{delete D[p];yaz(p)}}),collection:c=>({onSnapshot:f=>{L.push([c,f]);f(snap(c));return()=>{}}})}}
+async function connect(){const no=m=>$('net').textContent=m,timer=setTimeout(()=>no('Kayıtlara henüz ulaşılamadı. Programı görebilirsin, işaretleme birazdan açılır.'),10000);
+ try{db=await window.claude?.use?.('db')}catch{}
+ let sahip=null;try{sahip=await(await window.claude?.use?.('user'))?.isOwner()}catch{}
+ let bilgi='';if(!db||sahip===false){db=yerel();S.misafir=true;bilgi=window.YAYIN?(db.kalici?'':'Tarayıcın kayıt tutmaya izin vermiyor. İşaretlerin sayfayı kapatınca silinir.'):(db.kalici?'Ziyaretçi olarak bakıyorsun. İşaretlerin ve cevapların yalnızca bu tarayıcıda saklanır. Sayfanın sahibiysen claude.ai hesabınla giriş yap.':'Ziyaretçi olarak bakıyorsun. İşaretlerin ve cevapların sayfayı kapatınca silinir. Sayfanın sahibiysen claude.ai hesabınla giriş yap.')}
+ const got={},sub=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs);if(!s.metadata.fromCache)got[c]=1;if(!ready&&['days','logs','meta','ders','uretilen','yanlis'].every(x=>got[x])){ready=true;clearTimeout(timer);no(bilgi)}all()},()=>{clearTimeout(timer);ready=false;no('Kayıt bağlantısı koptu. Sayfayı yeniden aç.');all()});
+ sub('days',d=>{S.days={};d.forEach(x=>{if(/^\d{4}-\d\d-\d\d$/.test(x.id))S.days[x.id]=x.data()})});
+ sub('logs',d=>{S.logs=d.map(x=>({...clone(x.data()),id:x.id}))});
+ sub('ders',d=>{S.ders={};d.forEach(x=>S.ders[x.id]=x.data())});sub('uretilen',d=>{S.uret={};d.forEach(x=>S.uret[x.id]=x.data())});sub('yanlis',d=>{S.yan=d.map(x=>({...clone(x.data()),id:x.id})).filter(y=>Array.isArray(y.o))});
+ sub('meta',d=>{d.forEach(x=>{const v=x.data();if(x.id==='settings')S.sat=v.sat?1:0;if(x.id==='test'&&Array.isArray(v.ans)){if(!v.ans.length)reveal=false;S.ans=[...v.ans]}})})}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data)
+}
+</script></body></html>
