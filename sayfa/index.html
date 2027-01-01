@@ -111,7 +111,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 <h2 style="margin-top:40px">Ücretsiz resmî kaynaklarla başla</h2><p><a href="https://tymm.meb.gov.tr/ders-kitaplari">MEB ders kitapları</a> biyoloji temeli için, <a href="https://dokuman.osym.gov.tr/pdfdokuman/2025/MEB-AGS/OABT/biyoloji_testi13072025.pdf">ÖSYM 2025 Biyoloji testi</a> ve <a href="https://dokuman.osym.gov.tr/web/2026/7/2026-meb-ags-ogretmenlik-alan-bilgisi-biyoloji-testi-ve-cevap-anahtari-10-266qx0zq.pdf">2026'dan yayımlanan sorular</a> soru tarzını görmek için, <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.7528.htm">7528 sayılı Kanun</a> mevzuat için. Kitap almadan önce seviye testini bitir.</p></section>
 </div></main>
 <footer class="band"><div class="in"><div><b>Sercan Hoca, AGS ve ÖABT Biyoloji</b><p>Kişisel bir çalışma sayfasıdır. Bir dershanenin ya da resmî kurumun sitesi değildir. Sercan Hoca yapay zekâ ile hazırlanmış bir karakterdir.</p></div><div><b>Çalışma</b><a href="#bugun">Bugün</a><a href="#ders">Derslik</a><a href="#takvim">Takvim</a></div><div><b>Ölçme</b><a href="#ags">AGS Sınav</a><a href="#test">Haftalık sınav</a><a href="#rapor">Raporlar</a><a href="#kayit">Kayıt ve tekrar</a></div><div><b>Resmî siteler</b><a href="https://www.osym.gov.tr">ÖSYM</a><a href="https://www.meb.gov.tr">Millî Eğitim Bakanlığı</a></div></div></footer>
-<script src="dersler.js"></script><script src="videolar.js"></script><script src="kaynak.js"></script><script src="sinif.js"></script><script src="sinavlar.js"></script><script src="olcme.js"></script><script src="agssoru.js"></script><script src="deneme.js"></script>
+<script src="dersler.js"></script><script src="videolar.js"></script><script src="kaynak.js"></script><script src="sinif.js"></script><script src="sinavlar.js"></script><script src="olcme.js"></script><script src="agssoru.js"></script><script src="deneme.js"></script><script src="jspdf.js"></script><script src="yazitipi.js"></script><script src="dersinavi.js"></script><script src="dersinav.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -262,7 +262,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();if(!ready)return;const n
 $('f-ders').innerHTML=DERS.map(x=>`<option>${x}</option>`).join('');
 sinif=sinifKur({$,esc,S,put,key,now,parse,add,WK,W1,go,isReady:()=>ready,blocks,dd,saveDay,all,net,f1,clone});
 olcme=olcmeKur({$,esc,S,put,key,now,parse,add,diff,W1,AGS,WK,sinif,wkOf,wdays,dd,blocks,saveDay,all,go,net,f1,short,long,isReady:()=>ready,sil:p=>db?.doc(p).delete().catch(()=>{$('net').textContent='Kayıt silinemedi.'})});
-deneme=denemeKur({$,esc,S,put,key,now,parse,wkOf,sinif,olcme,all,go,net,f1,short,isReady:()=>ready});olcme.bagla(deneme);
+deneme=denemeKur({$,esc,S,put,key,now,parse,wkOf,sinif,olcme,all,go,net,f1,short,isReady:()=>ready});olcme.bagla(deneme);sinif.dsBagla(dersSinavKur({$,esc,S,put,key,now,sinif,all,isReady:()=>ready,clone}));
 const FI=['f-ders','f-konu','f-dk','f-d','f-y','f-b','f-h'];window.claude?.hot?.snapshot?.(()=>({f:FI.map(i=>$(i).value),c:key(cur),sel,reveal,begun:S.begun,ders:sinif.durum()}));
 function boot(h){if(h?.f){FI.forEach((i,n)=>$(i).value=h.f[n]);cur=parse(h.c);sel=h.sel;reveal=!!h.reveal;S.begun=h.begun}facts();all();sinif.geri(h?.ders);sinif.bagla();show(location.hash.slice(1));connect()}
 // Ziyaretçi kaydı: sayfanın sahibi olmayanlar için yalnızca kendi tarayıcısında durur.
