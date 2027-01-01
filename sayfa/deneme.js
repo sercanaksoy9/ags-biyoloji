@@ -1,8 +1,8 @@
 // AGS Sınav: istenildiği zaman çözülen deneme, eksik analizi ve ayrıntılı çözümler
 function denemeKur({$,esc,S,put,key,now,parse,wkOf,sinif,olcme,all,go,net,f1,short,isReady}){
 const TEST=[['Türkçe','Sözel Yetenek',15,5],['Matematik','Sayısal Yetenek',15,4],['Tarih','Tarih',6,2],['Coğrafya','Türkiye Coğrafyası',6,2],['Eğitim','Eğitim Bilimleri',30,9],['Mevzuat','Mevzuat',8,2]],AD=Object.fromEntries(TEST.map(t=>[t[0],t[1]]));
-const BIO=[['Hücre ve metabolizma',10,4,i=>H(i)<4||(H(i)===4&&+i.at(-1)<3)],['Genetik',10,4,i=>H(i)<8],['Sınıflandırma',4,2,i=>H(i)===8],['İnsan ve hayvan',14,5,i=>H(i)<12],['Bitki biyolojisi',6,2,i=>H(i)===12],['Ekoloji',6,3,()=>true]];
-const H=i=>+i.slice(1).split('-')[0],biyo=i=>BIO.find(b=>b[3](i))[0];
+const BIO=[['Hücre ve metabolizma',10,4,n=>n<16],['Genetik',10,4,n=>n<29],['Sınıflandırma',4,2,n=>n<35],['İnsan ve hayvan',14,5,n=>n<52],['Bitki biyolojisi',6,2,n=>n<57],['Ekoloji',6,3,()=>true]];
+const H=i=>+i.slice(1).split('-')[0],biyo=i=>BIO.find(b=>b[3]((H(i)-1)*5+ +i.at(-1)))[0]; // biyoloji derslerinin sırası, index.html WK
 const TIP={ags:['Tam AGS denemesi',80,110,'Resmî dağılımla: 15 sözel, 15 sayısal, 6 tarih, 6 coğrafya, 30 eğitim, 8 mevzuat.'],kisa:['Kısa AGS seviye sınavı',24,33,'Aynı dağılımın küçüğü. Hafta içi bir akşama sığar.'],oabt:['Tam ÖABT Biyoloji denemesi',50,70,'14 insan ve hayvan, 10 hücre, 10 genetik, 6 bitki, 6 ekoloji, 4 sınıflandırma.'],oabtk:['Kısa ÖABT Biyoloji',20,28,'Biyolojinin altı alanından 20 soru.'],...Object.fromEntries(TEST.map(t=>['d'+t[0],[AD[t[0]]+' testi',Math.min(t[2],15),Math.round(Math.min(t[2],15)*1.4),'']]))};
 const DL=()=>sinif.hepsi(),L={};DL().forEach(x=>L[x[0]]=x);
 const soru=r=>{const[k,i,n]=r.split(':');return(k==='A'?DENEME:SINAV)[i]?.[+n]},konu=r=>r.split(':')[1];
@@ -51,7 +51,7 @@ function ciz(){const el=$('agsalan');if(!el)return;
 <p class="sm" style="margin-top:24px">Bölümlerin soru sayısı AGS için ÖSYM'nin <a href="https://dokuman.osym.gov.tr/pdfdokuman/2026/MEB-AGS/konudagilimi08012026.pdf">2026 konu dağılımından</a> hesaplandı. Bölüm içindeki konu dağılımını ÖSYM yayımlamıyor, o bizim tahminimiz. Soruların hepsi özgündür, çıkmış soru değildir. ÖSYM sorularını izinsiz kopyalamak yasak olduğu için gerçek sorulara <a href="https://dokuman.osym.gov.tr/pdfdokuman/2025/MEB-AGS/OABT/biyoloji_testi13072025.pdf">ÖSYM'nin kendi PDF'inden</a> bak. Yeni sorular bitince önce yanlış yaptıkların yeniden sorulur.</p>`}
 async function baskaAnlat(n){const s=sinif.canli?.(),k=bak,r=S.sinav[k];if(!s||!r)return;const q=soru(r.s[n]),el=$('an'+n);if(!el)return;el.hidden=false;el.textContent='Sercan Hoca düşünüyor…';try{const o=await s([{role:'user',content:`Sen sabırlı bir öğretmensin. Öğrenci yetişkin ve başlangıç düzeyinde. Aşağıdaki sorunun çözümünü bilinen çözümden farklı bir yolla, günlük yaşamdan bir örnekle, adım adım ve en fazla 180 kelimeyle düz metin olarak Türkçe anlat. Verilen doğru cevap kesindir.\nSoru: ${q[0]}\nŞıklar: ${q[1].join(' / ')}\nDoğru cevap: ${q[1][q[2]]}\nÖğrencinin cevabı: ${r.ans[n]<0?'boş':q[1][r.ans[n]]}\nBilinen çözüm: ${q[3]}`}],{onText:({text})=>{const e=$('an'+n);if(e&&bak===k){e.hidden=false;e.textContent=text}}});anlat[k+n]=o.text}catch{const e=$('an'+n);if(e)e.textContent='Şu anda yeniden anlatılamadı. Biraz sonra yeniden dene.'}}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const s=t.dataset,ust=()=>scrollTo(0,0);
- if(s.db2){if(!isReady()||yarim())return;const k='d'+Date.now(),q=kur(s.db2);S.sinav[k]={tip:s.db2,s:q,ans:q.map(()=>-1),bas:Date.now(),sure:0,bitti:false};ac=k;bak=null;i=0;bit=0;kay(k);sayac(true);ciz();ust()}
+ if(s.db2){if(!isReady()||yarim())return;const k='d'+Date.now(),q=kur(s.db2);S.sinav[k]={p:2,tip:s.db2,s:q,ans:q.map(()=>-1),bas:Date.now(),sure:0,bitti:false};ac=k;bak=null;i=0;bit=0;kay(k);sayac(true);ciz();ust()}
  else if(s.dd){ac=s.dd;bak=null;bit=0;i=Math.max(S.sinav[ac].ans.findIndex(v=>v<0),0);sayac(true);ciz();ust()}
  else if(s.ds){if(!t.textContent.startsWith('Silinsin')){t.textContent='Silinsin mi? Evet, sil';return}olcme.sil(s.ds);ac=null;ciz()}
  else if(s.dv!==undefined&&ac){const r=S.sinav[ac];r.ans[i]=+s.dv;bit=0;kay(ac);ciz()}
@@ -61,5 +61,5 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  else if(s.dr){bak=s.dr;ac=null;ciz();go('ags');ust()}
  else if(s.an)baskaAnlat(+s.an)});
 addEventListener('visibilitychange',()=>{if(document.hidden&&ac&&S.sinav[ac])kay(ac)});
-return{acik:()=>ac,ciz,gecerli:r=>!!TIP[r.tip]&&Array.isArray(r.s)&&Array.isArray(r.ans)&&r.s.length===r.ans.length&&r.s.length>0&&r.s.every(q=>typeof q==='string'&&soru(q)),
+return{acik:()=>ac,ciz,gecerli:r=>!!TIP[r.tip]&&Array.isArray(r.s)&&(r.p===2||(r.s=r.s.map(q=>ESKI[q]||q),r.p=2))&&Array.isArray(r.ans)&&r.s.length===r.ans.length&&r.s.length>0&&r.s.every(q=>typeof q==='string'&&soru(q)),
  eksikler:()=>biten().map(r=>({at:r.at,tarih:r.tarih,K:analiz(r).gec.slice(0,10).map(k=>k.n)})),aralik:(a,b)=>biten().filter(r=>r.tarih>=a&&r.tarih<=b).map(r=>({ad:TIP[r.tip][0],k:r.k,tarih:r.tarih,t:sayim(r.s,r.ans)}))}}

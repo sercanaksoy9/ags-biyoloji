@@ -37,7 +37,7 @@ function sinifKur({$,esc,S,put,key,now,parse,add,WK,W1,go,isReady,blocks,dd,save
 const NEDEN=['Konu eksikliği','Kavram yanılgısı','Dikkat hatası','İşlem hatası','Soruyu yanlış yorumlama','Bilgiyi hatırlayamama','Zaman yönetimi'],H='ABCDE',SLOT=['b0','b1','b2','b3','b4'];
 S.ders={};S.uret={};S.yan=[];
 let tts=null,trOk=false,sample=null,id=null,L=null,bol=0,sahne=0,asama='giris',cev=null,ti=0,tc=[],tg=null,ned={},oynuyor=false,dur=null,tok=0,hiz=1,sohbet=[],ctl=null,secHafta=null,not='';
-const dersler=w=>{const k=WK[w-1];return[0,1,2,3,4].flatMap(g=>[[`w${w}-b${g}`,'Biyoloji',k.b[g],g,0],[[`w${w}-m0`,'Matematik',k.m[0]],[`w${w}-e`,'Eğitim',k.e],[`w${w}-m1`,k.x?'Eğitim':'Matematik',k.m[1]],[`w${w}-s`,w>10?'Coğrafya':'Tarih',k.s],[`w${w}-z`,k.z.startsWith('Mevzuat')?'Mevzuat':'Türkçe',k.z.replace('Mevzuat: ','')]][g].concat(g,1)])};
+const dersler=w=>{const k=WK[w-1];return[0,1,2,3,4].flatMap(g=>[[`w${w}-b${g}`,'Biyoloji',k.b[g],g,0],[[`w${w}-m0`,'Matematik',k.m[0]],[`w${w}-e`,'Eğitim',k.e],[`w${w}-m1`,k.x?'Eğitim':'Matematik',k.m[1]],[`w${w}-s`,k.c?'Coğrafya':'Tarih',k.s],[`w${w}-z`,k.z.startsWith('Mevzuat')?'Mevzuat':'Türkçe',k.z.replace('Mevzuat: ','')]][g].concat(g,1)])};
 const bul=i=>{const m=/^w(\d+)-/.exec(i||'');return m&&WK[m[1]-1]&&+m[1]<14?dersler(+m[1]).find(x=>x[0]===i):null};
 const gun=i=>add(W1,(+/^w(\d+)/.exec(i)[1]-1)*7+bul(i)[3]);
 const dkk=s=>{const p=s.split(':').map(Number);return p.length>2?p[0]*60+p[1]+(p[2]>29?1:0):p[0]+(p[1]>29?1:0)};
