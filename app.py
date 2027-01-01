@@ -12,7 +12,7 @@ st.set_page_config(page_title="AGS Biyoloji programı", page_icon="🧬", layout
 st.markdown(
     """<style>
     :root {color-scheme: light dark}
-    html, body, .stApp, [data-testid="stAppViewContainer"] {background: light-dark(#fff, #0b1a15) !important}
+    html, body, .stApp, [data-testid="stAppViewContainer"] {background: light-dark(#fff, #11241d) !important}
     header[data-testid="stHeader"], footer {display: none}
     .block-container, [data-testid="stMainBlockContainer"] {padding: 0 !important; max-width: none !important}
     [data-testid="stMain"] {overflow: hidden}

@@ -48,4 +48,4 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-hap]');if(
  if(s==='daha'){const n=L.length-1;h.s.push(...sec(h.g,h.s));S.hap=h;put('meta/hap',h);ciz();git(n,0);return}
  if(h.r[k]!==undefined)return;const ok=+s,n=ok?(h.c[k]?.n||0)+1:0;h.c[k]=n>ARA.length?{n}:{n,t:key(add(parse(h.g),ARA[Math.max(n-1,0)]))};h.r[k]=ok;ac.delete(k);
  S.hap=h;put('meta/hap',h);ciz();setTimeout(()=>git(yer+1,1),450)});
-return{ciz,goster:()=>git(yer),gecerli:v=>v&&typeof v.g==='string'&&Array.isArray(v.s)&&v.r&&typeof v.r==='object'&&v.c&&typeof v.c==='object'}}
+return{durum(){const g=gun();return{c:cevap(g),n:g.s.length}},ciz,goster:()=>git(yer),gecerli:v=>v&&typeof v.g==='string'&&Array.isArray(v.s)&&v.r&&typeof v.r==='object'&&v.c&&typeof v.c==='object'}}

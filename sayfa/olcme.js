@@ -1,7 +1,7 @@
 // Haftalık seviye sınavı, ders arası tekrarlar, haftalık ve aylık rapor
 function olcmeKur({$,esc,S,put,key,now,parse,add,diff,W1,AGS,WK,sinif,wkOf,wdays,dd,blocks,saveDay,all,go,net,f1,short,long,isReady,sil}){
 S.sinav={};let den=null,ac=null,i=0,bit=0,tekrar=null,tur='hafta',sec=null,kop='';
-const DL=()=>sinif.hepsi(),ders=id=>DL().find(x=>x[0]===id),haftaDers=w=>DL().filter(x=>x[0].startsWith('w'+w+'-')).map(x=>x[0]);
+const DL=()=>sinif.hepsi(),ders=id=>DL().find(x=>x[0]===id),haftaDers=w=>DL().filter(x=>x[0].startsWith('w'+w+'-')&&!x[0].endsWith('x')).map(x=>x[0]);
 const acilis=w=>add(W1,(w-1)*7+(w<14?5:4)),sinavGun=w=>add(W1,(w-1)*7+(w<14?6:4)),acik=w=>key(now())>=key(acilis(w));
 // Erken çözülen sınav: konular o gün henüz işlenmemişse sonuç ön denemedir, raporlara ve eksik listesine girmez.
 const son=w=>{const r=S.sinav['h'+w];return r?.bitti&&!r.erken?r:null},erken=w=>{const r=S.sinav['h'+w];return r?.bitti&&r.erken?r:null};
@@ -13,7 +13,7 @@ const eksik=r=>konular(r).filter(k=>k.y+k.b&&(!r.erken||r.isl.includes(k.id))).s
 const kapandi=(id,at)=>{const t=S.sinav['t-'+id];return!!t&&t.ok&&t.at>at};
 const sorular=w=>{if(w<14)return[0,1].flatMap(n=>haftaDers(w).map(id=>[id,n]));
  const e={};for(let h=1;h<w;h++){const r=son(h);if(r)konular(r).forEach(k=>{e[k.id]=k.d/(k.d+k.y+k.b)})}
- const z=DL().map((x,n)=>[x[0],(e[x[0]]??.6)+((n*37+w*53)%130)/400]).sort((a,b)=>a[1]-b[1]).slice(0,20).map(x=>[x[0],w%2]);return z};
+ const z=DL().filter(x=>!x[0].endsWith('x')).map((x,n)=>[x[0],(e[x[0]]??.6)+((n*37+w*53)%130)/400]).sort((a,b)=>a[1]-b[1]).slice(0,20).map(x=>[x[0],w%2]);return z};
 // Takvim: her eksik konu sınavdan sonraki ders günlerine 10 dakikalık tekrar olarak dağıtılır. Hiç doğru çıkmayan konu iki hafta sonra yeniden gelir.
 function takvim(){const T={},koy=(id,bas,say)=>{for(let n=0,c=0;n<21;n++){const d=add(bas,n),g=(d.getDay()+6)%7,w=wkOf(d);if(g>4||w<1||w>17||d>=AGS)continue;if(c++<say)continue;const k=key(d),L=T[k]??=[];if(L.length<2&&!L.some(x=>x.id===id)){L.push({id});return}}koy2(id,bas)},koy2=(id,bas)=>{for(let n=0;n<21;n++){const d=add(bas,n),g=(d.getDay()+6)%7,w=wkOf(d);if(g>4||w<1||w>17||d>=AGS)continue;const L=T[key(d)]??=[];if(L.length<2&&!L.some(x=>x.id===id)){L.push({id});return}}};
  const R=[];for(let w=1;w<18;w++){const r=S.sinav['h'+w];if(r?.bitti)R.push(r)}R.sort((a,b)=>a.at-b.at);
