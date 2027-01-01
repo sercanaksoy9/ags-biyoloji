@@ -2,33 +2,50 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AGS Biyoloji programı</title>
-<meta name="claude:search" content="Turkish study planner for the 2027 MEB-AGS and ÖABT Biology exams. It has a virtual classroom where a drawn teacher, Sercan Hoca, narrates illustrated lessons with check questions and mini tests. It also shows today's study blocks, an 18-week calendar drawn as stained tissue cells, a placement test, a log with spaced repetition and exam facts. Also known as a sanal dershane, çalışma programı or study tracker.">
+<meta name="claude:search" content="Turkish online course site for the 2027 MEB-AGS and ÖABT Biology exams. The home page has a green chalkboard hero with a drawn teacher, Sercan Hoca, an exam countdown, the lessons of the day and a course catalog. Inside are illustrated lessons, YouTube lecture links, a placement test, an 18-week calendar and a log with spaced repetition. Also known as a sanal dershane, çalışma programı or study tracker.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#170f28);--ink:light-dark(#21143a,#f3ecf7);--soft:light-dark(#fbe6ec,#2b1c44);--mute:light-dark(#665a7a,#b9abcf);--line:light-dark(#dccfe0,#47345f);--act:light-dark(#4a2a82,#f4b3c6);--on:light-dark(#fff,#21143a);--ok:light-dark(#1d6b4f,#8fe0bd);--bad:light-dark(#b3203f,#ff9db0)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1a15);--ink:light-dark(#10231d,#ecf6f1);--soft:light-dark(#eaf5f0,#16362c);--mute:light-dark(#52665f,#a9c4ba);--line:light-dark(#d3e2db,#2b5043);--act:light-dark(#0d6b50,#7fdcb8);--on:light-dark(#fff,#10231d);--ok:light-dark(#1d6b4f,#8fe0bd);--bad:light-dark(#b3203f,#ff9db0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-bottom:12px}h3{font-size:19px}
 p{margin:8px 0;max-width:68ch}a{color:var(--act)}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
-header{background:#341c60;color:#fff}header p{color:#f3d3de}
-.nums{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 20px}.nums b{font:700 30px/1.1 Gabarito;display:block}.nums span{font-size:14px;color:#f3d3de}
+.nums{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 20px}.nums b{font:700 30px/1.1 Gabarito;display:block}.nums span{font-size:14px;color:#cfeadd}
 .tissue{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
-.cell{border:0;min-height:74px;padding:6px 2px;background:#f2b5c7;color:#2a154f;font:600 13px Figtree;cursor:pointer;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.cell{border:0;min-height:74px;padding:6px 2px;background:#cfe9dd;color:#07362a;font:600 13px Figtree;cursor:pointer;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .cell:nth-child(even){border-radius:54% 46% 44% 56%/46% 55% 45% 54%}
-.cell i{width:26px;height:26px;border-radius:50%;border:2px solid #4a2a82;display:block}
-.cell.now{background:#fff;outline:3px solid #ff5d86}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;display:flex;gap:4px;padding:6px max(5vw,16px)}
-nav a{flex:none;padding:10px 14px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:8px}
-nav a[aria-current=page]{background:var(--act);color:var(--on)}
+.cell i{width:26px;height:26px;border-radius:50%;border:2px solid #0d6b50;display:block}
+.cell.now{background:#fff;outline:3px solid #ff8a1f}
+.ust{background:#07362a;color:#d8eee5;font-size:14px;padding:7px max(5vw,16px)}.ust .in{display:flex;justify-content:space-between;gap:16px}
+.bas{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}.bas .in{display:flex;align-items:center;gap:20px;min-height:72px;max-width:1240px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mute);font-size:13px;line-height:1.25;flex:none}.logo svg{width:44px;height:44px}.logo b{display:block;font:700 20px/1.1 Gabarito;color:var(--ink)}
+nav{display:flex;overflow-x:auto;gap:2px;flex:1;justify-content:center;scrollbar-width:none}
+nav a{flex:none;padding:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--act)}nav a[aria-current=page]{color:var(--act);border-color:#ff8a1f}
+button.cta{background:#ff8a1f;border-color:#ff8a1f;color:#10231d;flex:none}button.cta:hover{background:#ffa04a}
+.hero{background:#0b4a3a;color:#fff;padding:0 max(5vw,16px)}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:end;min-height:440px}
+.soz{align-self:center;padding:40px 0}.soz h1{font-size:clamp(36px,4.6vw,60px);line-height:1.03}.soz p{font-size:19px;color:#d8eee5;margin:18px 0 26px;max-width:46ch}
+button.hat{background:transparent;color:#fff;border-color:#8fc7b2}.resim{position:relative;align-self:end;padding-bottom:0}.resim>svg{display:block;width:100%;height:auto}.onde{position:absolute;right:0;bottom:0;width:34%}.onde .hoca{width:100%;height:auto}
+.say{padding:0 max(5vw,16px);background:#ff8a1f;color:#10231d}.say .nums{margin:auto;padding:16px 0;justify-content:space-between}.say .nums b{font-size:32px}.say .nums span{color:#10231d;font-size:15px}
+.acik{background:var(--soft)}.kart3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.krt{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--bg)}.krt h3{font-size:21px}.krt p{margin:0}.krt button{margin-top:auto}.krt .ok{color:var(--ok);font-weight:600}
+.kat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr));gap:12px;margin-top:18px}
+button.dk{display:flex;gap:14px;align-items:center;text-align:left;background:var(--bg);color:var(--ink);border-color:var(--line);padding:16px;border-radius:12px;font-weight:400;font-size:14px;line-height:1.35}button.dk:hover,button.dk[aria-expanded=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.dk svg{width:46px;height:46px;flex:none}.dk b{display:block;font:700 20px/1.15 Gabarito}
+.adim{list-style:none;counter-reset:a;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}.adim li{counter-increment:a;border-top:4px solid #ff8a1f;padding-top:12px}.adim b{display:block;font:700 20px/1.2 Gabarito;margin-bottom:4px}.adim b::before{content:counter(a)'. '}
+.kanal{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:18px;margin:14px 0}.kanal span b{font-family:Gabarito}
+footer{background:#07362a;color:#d8eee5;font-size:15px}footer .in{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer a{display:block;color:#fff;padding:6px 0}footer b{color:#fff}
+@media(max-width:1080px){.bas .in{flex-wrap:wrap;gap:0 12px;padding-top:10px;justify-content:space-between}nav{order:3;flex:1 0 100%;justify-content:flex-start}}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.soz{padding:32px 0 20px}.ust span:last-child{display:none}.say .nums{gap:8px 20px}.say .nums b{font-size:24px}.say .nums span{font-size:13px}footer .in{grid-template-columns:1fr 1fr}footer .in>div:first-child{grid-column:1/-1}}
 button,.btn{font:600 16px Figtree;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--act);background:var(--act);color:var(--on);cursor:pointer}
 button.q{background:transparent;color:var(--act)}button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid #ff5d86;outline-offset:2px}
+:focus-visible{outline:3px solid #ff8a1f;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
 .blk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.blk input{width:28px;height:28px;accent-color:#7a3fb8;margin:8px}.blk.on h3{text-decoration:line-through;color:var(--mute)}
+.blk input{width:28px;height:28px;accent-color:#12906a;margin:8px}.blk.on h3{text-decoration:line-through;color:var(--mute)}
 .blk p,.sm{font-size:14px;color:var(--mute);margin:2px 0}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:32px}
 .note{background:var(--soft);padding:14px 16px;border-radius:10px;margin:14px 0}.note p{margin:0}
@@ -37,13 +54,13 @@ label{font-weight:600;font-size:14px;display:block}.w{grid-column:1/-1}
 input:not([type=checkbox]),select{width:100%;min-height:44px;font:16px Figtree;padding:8px 10px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);color:var(--ink)}
 .opt{display:block;width:100%;text-align:left;margin:8px 0;background:transparent;color:var(--ink);border-color:var(--line);font-weight:400}
 .opt.r{border:2px solid var(--ok)}.opt.x{border:2px solid var(--bad)}.opt:disabled{opacity:1}
-.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bar div{background:var(--soft);height:20px}.bar div i{display:block;height:100%;background:#7a3fb8}.bar b{text-align:right}
+.bar{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bar div{background:var(--soft);height:20px}.bar div i{display:block;height:100%;background:#12906a}.bar b{text-align:right}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
 section[hidden]{display:none}.err{color:var(--bad);font-weight:600}dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:2px 0;max-width:68ch}
-.sahne{position:relative;background:#e9dcef;border-radius:14px;overflow:hidden;padding:14px 14px 0;color:#21143a}
-.tahta{background:#341c60;color:#fff;border:8px solid #b98a5e;border-radius:8px;min-height:330px;width:calc(100% - 150px);padding:14px 16px}.tahta h3{font-size:22px;margin-bottom:8px}.tahta svg{width:100%;height:auto;max-height:330px;display:block;font-family:Figtree,sans-serif;font-weight:600}.tahta td{border-color:#6d54a0}.tahta .buyuk{font:600 clamp(20px,3vw,30px)/1.35 Gabarito;margin-top:24px}
-.hoca{width:150px;display:block;flex:none}.sahne .hoca{position:absolute;right:6px;bottom:92px;width:150px}.altyazi{position:relative;background:#21143a;color:#fff;margin:0 -14px;padding:12px 18px;max-width:none;min-height:92px;font-size:17px}
-.ilerle{background:#6d54a0;height:5px;margin:0 -14px;position:relative}.ilerle i{display:block;height:100%;background:#ff5d86}.kumanda{margin-top:12px}
+.sahne{position:relative;background:#dcebe4;border-radius:14px;overflow:hidden;padding:14px 14px 0;color:#10231d}
+.tahta{background:#0b4a3a;color:#fff;border:8px solid #b98a5e;border-radius:8px;min-height:330px;width:calc(100% - 150px);padding:14px 16px}.tahta h3{font-size:22px;margin-bottom:8px}.tahta svg{width:100%;height:auto;max-height:330px;display:block;font-family:Figtree,sans-serif;font-weight:600}.tahta td{border-color:#2f7a63}.tahta .buyuk{font:600 clamp(20px,3vw,30px)/1.35 Gabarito;margin-top:24px}
+.hoca{width:150px;display:block;flex:none}.sahne .hoca{position:absolute;right:6px;bottom:92px;width:150px}.altyazi{position:relative;background:#10231d;color:#fff;margin:0 -14px;padding:12px 18px;max-width:none;min-height:92px;font-size:17px}
+.ilerle{background:#2f7a63;height:5px;margin:0 -14px;position:relative}.ilerle i{display:block;height:100%;background:#ff8a1f}.kumanda{margin-top:12px}
 .agiz{transform-box:fill-box;transform-origin:center}.goz{transform-box:fill-box;transform-origin:center;animation:goz 5s infinite}.konus .agiz{animation:agiz .28s infinite alternate}.an{animation:an .6s both}
 @keyframes agiz{from{transform:scaleY(.6)}to{transform:scaleY(2.4)}}@keyframes goz{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}@keyframes an{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.an,.goz,.konus .agiz{animation:none}}
@@ -53,16 +70,23 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 @media(max-width:600px){.tahta{width:100%;min-height:250px;padding:10px}.sahne .hoca{position:relative;right:auto;bottom:auto;width:96px;margin:6px auto -4px}.karsila .hoca{width:96px}.karsila{gap:12px;padding:12px 12px 0}}
 @media(max-width:600px){.tissue{grid-template-columns:repeat(6,minmax(0,1fr))}.blk{grid-template-columns:44px minmax(0,1fr)}.blk>.q,.blk>input~button{grid-column:2;justify-self:start}.bar{grid-template-columns:104px minmax(0,1fr) 48px}table{font-size:13px}}
 </style></head><body>
-<header class="band"><div class="in"><h1>AGS Biyoloji programı</h1>
-<div class="nums" id="nums"></div><div class="tissue" id="tissue"></div><p class="sm" style="color:#f3d3de">Her hücre bir hafta. Blokları bitirdikçe çekirdeği boyanır.</p></div></header>
-<nav aria-label="Bölümler"><a href="#bugun">Bugün</a><a href="#ders">Derslik</a><a href="#test">Seviye testi</a><a href="#takvim">Takvim</a><a href="#kayit">Kayıt ve tekrar</a><a href="#sinav">Sınav ve başvuru</a></nav>
-<main class="band"><div class="in"><p id="net" class="err" role="status"></p>
+<div class="ust"><div class="in"><span>AGS 8 Mayıs Cumartesi, ÖABT 9 Mayıs Pazar</span><span id="ustsay"></span></div></div>
+<div class="bas"><div class="in"><a class="logo" href="#ana"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0d6b50"/><path d="M15 8c0 11 18 21 18 32M33 8c0 11-18 21-18 32" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M17 13h14M17 35h14M20.500 19h7M20.500 29h7" stroke="#ff8a1f" stroke-width="3" stroke-linecap="round"/></svg><span><b>Sercan Hoca</b>AGS ve ÖABT Biyoloji</span></a>
+<nav aria-label="Bölümler"><a href="#ana">Ana sayfa</a><a href="#bugun">Bugün</a><a href="#ders">Derslik</a><a href="#test">Seviye testi</a><a href="#takvim">Takvim</a><a href="#kayit">Kayıt ve tekrar</a><a href="#sinav">Sınav ve başvuru</a></nav><button class="cta" data-basla>Derse başla</button></div></div>
+<div id="s-ana" hidden><header class="hero"><div class="in"><div class="soz"><h1>Biyoloji öğretmenliğine bugünden hazırlan</h1><p>18 haftalık program, hoca anlatımlı videolar ve seviye testi. AGS ile ÖABT Biyoloji tek yerde.</p><div class="row"><button class="cta" data-basla>Bugünün dersine başla</button><button class="hat" data-go="takvim">Programı incele</button></div></div>
+<div class="resim" id="resim"></div></div></header>
+<div class="say"><div class="in nums" id="nums"></div></div>
+<section class="band"><div class="in"><div class="row sp"><h2>Günün dersleri</h2><p id="a-gun" class="sm"></p></div><div class="kart3" id="a-bugun"></div></div></section>
+<section class="band acik"><div class="in"><h2>Dersler</h2><p>Bir derse dokun, bütün konuları ve videoları açılsın.</p><div class="kat" id="a-kat"></div><div id="a-liste" aria-live="polite"></div></div></section>
+<section class="band"><div class="in"><h2>Her konu dört adımda biter</h2><ol class="adim"><li><b>Dersi izle</b>Konuyu önce hocanın videosundan dinle.</li><li><b>Soruyu çöz</b>Hazır derslerde bölüm sorularını, diğerlerinde kitabından 10 soru çöz.</li><li><b>Yanlışına dön</b>Nedenini not et, aynı soruyu sonra yeniden çöz.</li><li><b>Tekrar et</b>Sonucunu kaydettiğin konu 1, 3, 7, 14 ve 30 gün sonra karşına gelir.</li></ol></div></section>
+<section class="band acik"><div class="in"><h2>Videolarını izleyeceğin kanallar</h2><div class="kanal" id="a-kanal"></div><p class="sm">Videolar bu kanalların YouTube sayfalarına aittir. Kanalların bu sayfayla bir bağı yoktur.</p></div></section></div>
+<main class="band" id="ic"><div class="in"><p id="net" class="err" role="status"></p>
 <section id="s-bugun"><div id="koc" class="karsila"></div><div class="row sp"><h2 id="dt"></h2><div class="row"><button class="q" id="prev">Önceki gün</button><button class="q" id="today">Bugün</button><button class="q" id="next">Sonraki gün</button></div></div>
 <p id="goal"></p><div id="blocks"></div><div class="row" style="margin-top:16px"><button class="q" id="tired"></button><button class="q" id="satb"></button></div>
 <h2 style="margin-top:36px">Bugün tekrar edilecekler</h2><div id="due"></div></section>
 <section id="s-ders" hidden><div id="derslik"></div></section>
 <section id="s-test" hidden><h2>Seviye testi</h2><div id="quiz"></div></section>
-<section id="s-takvim" hidden><h2 id="wt"></h2><div id="week"></div><h2 style="margin-top:36px">Aylık hedefler</h2><dl>
+<section id="s-takvim" hidden><div class="tissue" id="tissue"></div><p class="sm" style="margin-bottom:28px">Her hücre bir hafta. Blokları bitirdikçe çekirdeği boyanır.</p><h2 id="wt"></h2><div id="week"></div><h2 style="margin-top:36px">Aylık hedefler</h2><dl>
 <dt>Ocak</dt><dd>Biyokimya, hücre, enzim, solunum, fotosentez, bölünme ve nükleik asitler. Matematikte dört işlemden denkleme. Ay sonu: konu testlerinde %60 doğru.</dd>
 <dt>Şubat</dt><dd>Protein sentezi, kalıtım, biyoteknoloji, sınıflandırma. Problem çözme başlar, Osmanlı ve İnkılap tarihi biter.</dd>
 <dt>Mart</dt><dd>İnsan fizyolojisi ve bitki biyolojisi. Coğrafya ve mevzuat. 19-29 Mart arasında başvuru.</dd>
@@ -84,6 +108,7 @@ summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 <h2 style="margin-top:40px">Rekabet gerçeği</h2><p>2026'da Biyoloji ÖABT'ye 3.818 kişi girdi, ortalama 22 netti. Biyolojiye Ocak 2026'da 32, Aralık 2026'da 68 kontenjan açıldı. Yani iş ortalamayı geçmek değil, en üstteki küçük gruba girmek. 2027 kontenjanı belli değil.</p><p class="sm">Kaynaklar: <a href="https://kadrom.com/blog/2026-meb-ags-sayisal-bilgiler-ortalama-netler">aday sayısı ve ortalama</a>, <a href="https://personel.meb.gov.tr/meb_iys_dosyalar/2026_01/09094622_milli_egitim_akademisi_hazirlik_egitimi_basvuru_duyurusu_ocak_20261.pdf">32 kontenjan (MEB)</a>, <a href="https://www.milligazete.com.tr/15-bin-ogretmen-atamasi-kontenjan-dagilimi-tam-liste-2026-meb-ags-65-bransin-tam-listesi-basvuru-sartlari-taban-puanlari-ve-atama-takvimi">68 kontenjan (basın)</a>.</p>
 <h2 style="margin-top:40px">Ücretsiz resmî kaynaklarla başla</h2><p><a href="https://tymm.meb.gov.tr/ders-kitaplari">MEB ders kitapları</a> biyoloji temeli için, <a href="https://dokuman.osym.gov.tr/pdfdokuman/2025/MEB-AGS/OABT/biyoloji_testi13072025.pdf">ÖSYM 2025 Biyoloji testi</a> ve <a href="https://dokuman.osym.gov.tr/web/2026/7/2026-meb-ags-ogretmenlik-alan-bilgisi-biyoloji-testi-ve-cevap-anahtari-10-266qx0zq.pdf">2026'dan yayımlanan sorular</a> soru tarzını görmek için, <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.7528.htm">7528 sayılı Kanun</a> mevzuat için. Kitap almadan önce seviye testini bitir.</p></section>
 </div></main>
+<footer class="band"><div class="in"><div><b>Sercan Hoca, AGS ve ÖABT Biyoloji</b><p>Kişisel bir çalışma sayfasıdır. Bir dershanenin ya da resmî kurumun sitesi değildir. Sercan Hoca yapay zekâ ile hazırlanmış bir karakterdir.</p></div><div><b>Çalışma</b><a href="#bugun">Bugün</a><a href="#ders">Derslik</a><a href="#takvim">Takvim</a></div><div><b>Ölçme</b><a href="#test">Seviye testi</a><a href="#kayit">Kayıt ve tekrar</a></div><div><b>Resmî siteler</b><a href="https://www.osym.gov.tr">ÖSYM</a><a href="https://www.meb.gov.tr">Millî Eğitim Bakanlığı</a></div></div></footer>
 <script src="dersler.js"></script><script src="videolar.js"></script><script src="sinif.js"></script>
 <script>
 {
@@ -141,7 +166,7 @@ let sinif;const clone=o=>JSON.parse(JSON.stringify(o));
 function head(){const n=diff(AGS,now());let all=0;for(let w=0;w<=18;w++)wdays(w).forEach(d=>{if(d>=now()&&d<AGS)all+=blocks(d).reduce((a,x)=>a+x.dk,0)});
  const done=Object.keys(S.days).reduce((a,k)=>a+blocks(parse(k)).reduce((s,x)=>s+(dd(k).done?.[x.id]?x.dk:0),0),0);
  $('nums').innerHTML=[[Math.max(n,0)+' gün',"AGS'ye kalan"],[Math.round(all/60)+' saat','planda kalan çalışma'],[(done/60).toLocaleString('tr-TR',{maximumFractionDigits:1})+' saat','tamamladığın']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- const c=wkOf(now());$('tissue').innerHTML=Array.from({length:18},(_,i)=>i+1).map(w=>{const p=Math.round(share(w)*100);return`<button class="cell${w===c?' now':''}" data-w="${w}" aria-label="${w}. hafta, yüzde ${p} tamam"><i style="background:linear-gradient(0deg,#4a2a82 ${p}%,transparent ${p}%)"></i>${w}. hafta</button>`}).join('')}
+ const c=wkOf(now());$('tissue').innerHTML=Array.from({length:18},(_,i)=>i+1).map(w=>{const p=Math.round(share(w)*100);return`<button class="cell${w===c?' now':''}" data-w="${w}" aria-label="${w}. hafta, yüzde ${p} tamam"><i style="background:linear-gradient(0deg,#0d6b50 ${p}%,transparent ${p}%)"></i>${w}. hafta</button>`}).join('')}
 function day(){const k=key(cur),t=dd(k).tired,B=blocks(cur),w=wkOf(cur),sum=B.reduce((a,x)=>a+x.dk,0);
  $('dt').textContent=long(cur);$('goal').textContent=(w===0?'Hazırlık günleri':w===18?'Sınav haftası':w+'. hafta: '+WK[w-1].g)+'. Toplam '+sum+' dakika.';
  let m=19*60+30;$('blocks').innerHTML=B.map(x=>{const at=cur.getDay()%6&&w&&!(w===18)?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} · `:'';m+=x.dk+10;const on=!!dd(k).done?.[x.id];return`<div class="blk${on?' on':''}"><input type="checkbox" id="c-${x.id}" data-b="${x.id}" ${on?'checked':''} ${ready?'':'disabled'} aria-label="${esc(x.konu)} tamamlandı"><div><h3>${esc(x.konu)}</h3><p>${at}${x.ders} · ${x.dk} dakika</p>${sinif?.dersId(cur,x.id)?`<p>${sinif.vkisa(sinif.dersId(cur,x.id))}</p>`:''}</div>${x.ders==='Hazırlık'?(x.konu.startsWith('Seviye')?'<button class="q" data-go="test">Teste git</button>':''):sinif.dersId(cur,x.id)?`<button data-ders="${sinif.dersId(cur,x.id)}">Derse gir</button>`:`<button class="q" data-log="${x.id}">Soru sonucu gir</button>`}</div>`}).join('');
@@ -192,15 +217,28 @@ function quiz(){const n=S.ans.length-(reveal?1:0),el=$('quiz');
  const x=Q[n],a=S.ans[n];el.innerHTML=`<p class="sm">Soru ${n+1} / ${Q.length} · ${x[0]}</p><h3 style="max-width:60ch;line-height:1.35">${esc(x[1])}</h3>${x[2].map((o,i)=>`<button class="opt${reveal?(i===x[3]?' r':i===a?' x':''):''}" data-a="${i}" ${reveal||!ready?'disabled':''}>${'ABCDE'[i]}) ${esc(o)}</button>`).join('')}${reveal?`<div class="note" role="status"><p><b>${a<0?'Boş bıraktın.':a===x[3]?'Doğru.':'Yanlış.'}</b> Cevap ${'ABCDE'[x[3]]}. ${esc(x[4])}</p></div><button id="nx">${n+1<Q.length?'Sonraki soru':'Sonucu gör'}</button>`:`<button class="q" data-a="-1" ${ready?'':'disabled'}>Bilmiyorum</button>`}`}
 function facts(){const v=[['Biyoloji',50,12.2],['Tarih',7.5,2.1],['Sözel',10,3.2],['Coğrafya',5,1.7],['Sayısal',10,3.9],['Mevzuat',5,2.4],['Eğitim',12.5,6.3]].map(([k,w,s])=>[k,10/s*w/100]);$('val').innerHTML=v.sort((a,b)=>b[1]-a[1]).map(([k,x])=>`<div class="bar"><span>${k}</span><div><i style="width:${x/v[0][1]*100}%"></i></div><b>${f1(Math.round(x*100)/100)}</b></div>`).join('');
  $('dist').innerHTML=[['İnsan ve hayvan',14],['Hücre, metabolizma',10],['Genetik',10],['Bitki',6],['Ekoloji',6],['Sınıflandırma',4]].map(([k,x])=>`<div class="bar"><span>${k}</span><div><i style="width:${x/14*100}%"></i></div><b>${x}</b></div>`).join('')}
-function all(){head();day();week();log();quiz();sinif.koc(S.logs.filter(l=>{const x=due(l);return x&&x<=key(now())}).length);sinif.yenile()}
-const TABS=['bugun','ders','test','takvim','kayit','sinav'];
-function show(t,scroll){tab=TABS.includes(t)?t:'bugun';if(tab!=='ders')sinif.sus();TABS.forEach(x=>$('s-'+x).hidden=x!==tab);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(scroll)document.querySelector('main').scrollIntoView()}
+function all(){head();ana();day();week();log();quiz();sinif.koc(S.logs.filter(l=>{const x=due(l);return x&&x<=key(now())}).length);sinif.yenile()}
+// Ana sayfa
+let kat=null;const KAT={Biyoloji:['#12906a','M17 8c0 10 14 20 14 30M31 8c0 10-14 20-14 30M19 14h10M19 32h10'],Matematik:['#2f6fb2','M10 15h12M16 9v12M27 15h11M11 29l10 10M21 29L11 39M27 31h11M27 37h11'],Eğitim:['#8d5bc4','M6 19l18-9 18 9-18 9zM13 24v9q11 7 22 0v-9'],Tarih:['#a8632a','M9 38h30M12 34V20M20 34V20M28 34V20M36 34V20M8 17l16-9 16 9z'],Coğrafya:['#1d8a99','M24 8a16 16 0 100 32 16 16 0 000-32zM8 24h32M24 8q-12 16 0 32M24 8q12 16 0 32'],Türkçe:['#c2453d','M12 9h18l6 6v24H12zM18 20h12M18 27h12M18 34h7'],Mevzuat:['#55636e','M24 9v30M14 39h20M10 15h28M10 15l-5 12h10zM38 15l-5 12h10z']};
+const ik=k=>`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="${KAT[k][0]}"/><path d="${KAT[k][1]}" transform="translate(4.800 4.800) scale(.8)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const siradaki=()=>{const d=now()<W1?W1:now(),b=blocks(d).find(x=>sinif.dersId(d,x.id)&&!dd(key(d)).done?.[x.id]);return b?sinif.dersId(d,b.id):null};
+function ana(){const D=sinif.hepsi(),n=Math.max(diff(AGS,now()),0);$('ustsay').textContent="AGS'ye "+n+' gün kaldı';
+ if(!$('resim').firstChild)$('resim').innerHTML=sinif.resim;
+ const B=blocks(now()),k=key(now());$('a-gun').textContent=long(now());
+ $('a-bugun').innerHTML=B.length?B.map(x=>{const i=sinif.dersId(now(),x.id),ok=dd(k).done?.[x.id];return`<div class="krt"><p class="sm">${x.ders} · ${x.dk} dakika</p><h3>${esc(x.konu)}</h3>${i?`<p class="sm">${VIDEO[i]?.length||0} video</p>`:''}${ok?'<p class="ok">✓ Tamamlandı</p>':i?`<button data-ders="${i}">Derse gir</button>`:x.konu.startsWith('Seviye')?'<button class="q" data-go="test">Teste git</button>':'<button class="q" data-go="bugun">Aç</button>'}</div>`}).join('')+(now()<W1?`<div class="krt"><p class="sm">4 Ocak Pazartesi</p><h3>${esc(WK[0].b[0])}</h3><p class="sm">İlk ders, ${VIDEO['w1-b0'].length} video</p><button data-ders="w1-b0">Şimdiden bak</button></div>`:''):'<p>Bugün için ders yok.</p>';
+ $('a-kat').innerHTML=Object.keys(KAT).map(x=>{const L=D.filter(l=>l[1]===x);return`<button class="dk" data-kat="${x}" aria-expanded="${kat===x}">${ik(x)}<span><b>${x}</b>${L.length} ders, ${L.reduce((a,l)=>a+(VIDEO[l[0]]?.length||0),0)} video</span></button>`}).join('');
+ $('a-liste').innerHTML=kat?`<h3 style="margin:26px 0 6px;font-size:24px">${kat} konuları</h3>`+D.filter(l=>l[1]===kat).map(l=>`<div class="blk" style="grid-template-columns:minmax(0,1fr) auto"><div><h3>${esc(l[2])}</h3><p>${l[0].slice(1).split('-')[0]}. hafta · ${VIDEO[l[0]]?.length||0} video${S.ders[l[0]]?.bitti?' · bitti':''}</p></div><button class="q" data-ders="${l[0]}">Derse gir</button></div>`).join(''):'';
+ if(!$('a-kanal').firstChild){const c={};D.forEach(l=>(VIDEO[l[0]]||[]).forEach(v=>c[v[2]]=(c[v[2]]||0)+1));$('a-kanal').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([x,y])=>`<span><b>${esc(x)}</b> <span class="sm">${y} video</span></span>`).join('')}}
+const TABS=['ana','bugun','ders','test','takvim','kayit','sinav'];
+function show(t,scroll){tab=TABS.includes(t)?t:'ana';if(tab!=='ders')sinif.sus();TABS.forEach(x=>$('s-'+x).hidden=x!==tab);$('ic').hidden=tab==='ana';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(scroll)scrollTo(0,0)}
 const go=t=>{if(location.hash==='#'+t)show(t,true);else location.hash=t};addEventListener('hashchange',()=>show(location.hash.slice(1),true));
 const saveDay=(k,o)=>{S.days[k]=o;put('days/'+k,o)},saveTest=()=>put('meta/test',{ans:S.ans,at:Date.now(),finished:S.ans.length===Q.length});
-document.addEventListener('change',e=>{const b=e.target.dataset?.b;if(!b||!ready)return;const k=key(cur),o=clone(dd(k));o.done={...o.done,[b]:e.target.checked};saveDay(k,o);e.target.closest('.blk').classList.toggle('on',e.target.checked);head();week();log()});
+document.addEventListener('change',e=>{const b=e.target.dataset?.b;if(!b||!ready)return;const k=key(cur),o=clone(dd(k));o.done={...o.done,[b]:e.target.checked};saveDay(k,o);e.target.closest('.blk').classList.toggle('on',e.target.checked);head();ana();week();log()});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const s=t.dataset;
  if(s.w){sel=+s.w;week();go('takvim')}
  else if(s.day){cur=parse(s.day);day();go('bugun')}
+ else if(s.basla!==undefined){const i=siradaki();i?sinif.ac(i):go('bugun')}
+ else if(s.kat){kat=kat===s.kat?null:s.kat;ana();if(kat)$('a-liste').scrollIntoView({block:'nearest'})}
  else if(s.go)go(s.go)
  else if(s.log){const x=blocks(cur).find(b=>b.id===s.log);$('f-ders').value=DERS.includes(x.ders)?x.ders:'Tekrar';$('f-konu').value=x.konu;$('f-dk').value=x.dk;go('kayit');$('f-d').focus()}
  else if(s.ok||s.no){const l=S.logs.find(z=>z.id===(s.ok||s.no));l.rep=s.ok?{n:l.rep.n+1,base:l.rep.base}:{n:0,base:key(now())};if(s.ok&&due(l)&&due(l)<=key(now()))l.rep.base=key(add(now(),-INT[l.rep.n-1]));const{id,...o}=l;put('logs/'+id,clone(o));day()}
