@@ -1,4 +1,11 @@
 // Ders sonu 20 soruluk sınav: sayfada çözme, sonuç ve PDF indirme
+// Sayfada üretilen PDF'i indirir: claude.ai içinde downloads, başka yerde tarayıcı indirmesi
+let ind;const indirici=()=>ind??=Promise.resolve(window.claude?.use?.('downloads')).catch(()=>null);indirici();
+async function pdfKaydet(yap,de){let p;try{p=yap()}catch(e){console.error(e);return de('PDF hazırlanamadı. Sayfayı yenileyip yeniden dene.')}
+ const D=await indirici();if(D?.save)try{await D.save({filename:p.ad,data:p.b});return de('PDF indirildi: '+p.ad)}catch(e){return de(e?.code==='declined'?'İndirme iptal edildi.':e?.code==='rate_limited'?'Biraz bekleyip yeniden dene.':e?.code==='host_unavailable'?'Bu uygulama dosya kaydedemiyor. Sayfayı tarayıcıda aç.':'PDF indirilemedi. Sayfayı tarayıcıda açıp yeniden dene.')}
+ const u=URL.createObjectURL(p.b),a=document.createElement('a');a.href=u;a.download=p.ad;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);de('PDF indiriliyor: '+p.ad)}
+const pdfAd=(w,t,son)=>`hafta-${w}-${t.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i',û:'u'})[c]).normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)}-${son}.pdf`;
+const pdfAc=()=>{const d=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true});d.addFileToVFS('n.ttf',YAZI.n);d.addFont('n.ttf','Y','normal');d.addFileToVFS('b.ttf',YAZI.b);d.addFont('b.ttf','Y','bold');return d};
 function dersSinavKur({$,esc,S,put,key,now,sinif,all,isReady,clone}){
 const H='ABCDE';let ac=null,bit=0,not='';
 const dk=id=>'e-'+id,kay=id=>S.sinav[dk(id)],say=(id,r)=>{const t={d:0,y:0,b:0};DSINAV[id].forEach((q,n)=>{const a=r.ans[n];a===q[2]?t.d++:a<0?t.b++:t.y++});return t};
@@ -14,8 +21,7 @@ function bitir(id){const r=kay(id),x=sinif.bul(id),Q=DSINAV[id];r.bitti=true;r.t
  Q.forEach((q,n)=>{const k=id+'-e'+n;if(r.ans[n]===q[2]||r.ans[n]<0)return;const o={ders:x[1],konu:x[2],q:q[0],o:[...q[1]],c:q[2],a:q[3],sec:r.ans[n],neden:'Ders sonu sınavı',at,ok:0};S.yan=S.yan.filter(z=>z.id!==k).concat({...o,id:k});put('yanlis/'+k,o)});
  S.logs.filter(l=>l.ders===x[1]&&l.konu===x[2]&&l.rep?.n<5).forEach(l=>{l.rep={n:5,base:l.rep.base};const{id:i2,...z}=l;put('logs/'+i2,clone(z))});
  const lg={tarih:key(now()),at,ders:x[1],konu:x[2],dk:0,d:t.d,y:t.y,b:t.b,hata:'',rep:{n:0,base:key(now())}},li='l'+at;S.logs.push({...lg,id:li});put('logs/'+li,lg);all()}
-function pdf(id){const Q=DSINAV[id],x=sinif.bul(id),w=/\d+/.exec(id)[0],d=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
- d.addFileToVFS('n.ttf',YAZI.n);d.addFont('n.ttf','Y','normal');d.addFileToVFS('b.ttf',YAZI.b);d.addFont('b.ttf','Y','bold');
+function pdf(id){const Q=DSINAV[id],x=sinif.bul(id),w=/\d+/.exec(id)[0],d=pdfAc();
  const L=15,G=86,A=8,alt=280;let kol=0,y=0,ust=0;const f=(b,s,c=20)=>{d.setFont('Y',b?'bold':'normal');d.setFontSize(s);d.setTextColor(c)};
  const bas=(t,a)=>{f(1,9,90);d.text(`AGS Biyoloji · ${w}. hafta · ${x[1]}`,L,14);f(1,14);const S1=d.splitTextToSize(t,180);d.text(S1,L,22);let yy=22+S1.length*6;f(0,9,70);d.text(a,L,yy);yy+=3;d.setDrawColor(170);d.line(L,yy,195,yy);ust=y=yy+6;kol=0};
  const yer=h=>{if(y+h<=alt)return;if(kol===0){kol=1;y=ust}else{d.addPage();ust=y=16;kol=0}};
@@ -25,12 +31,8 @@ function pdf(id){const Q=DSINAV[id],x=sinif.bul(id),w=/\d+/.exec(id)[0],d=new js
  f(1,10);for(let r=0;r<2;r++)for(let n=0;n<10;n++)d.text(`${r*10+n+1}-${H[Q[r*10+n][2]]}`,L+n*18,y+r*6);y+=17;ust=y;
  Q.forEach((q,n)=>{f(1,8.5);const c=d.splitTextToSize(`${n+1}. ${H[q[2]]}) ${q[1][q[2]]}`,G);f(0,8.5);const s=d.splitTextToSize(q[3],G);const h=(c.length+s.length)*3.9;yer(h);const X=L+kol*(G+A);f(1,8.5);d.text(c,X,y);y+=c.length*3.9;f(0,8.5,50);d.text(s,X,y);y+=s.length*3.9+2.6});
  const N=d.getNumberOfPages();for(let p=1;p<=N;p++){d.setPage(p);f(0,7.5,110);d.text('Özgün sorular, yapay zekâ ile hazırlandı. Herhangi bir kurumun ya da ÖSYM\'nin sorusu değildir.',L,290);d.text(`${p} / ${N}`,195,290,{align:'right'})}
- const ad=x[2].toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a',î:'i',û:'u'})[c]).normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50);
- return{b:d.output('blob'),ad:`hafta-${w}-${ad}-20-soru.pdf`}}
-let ind;const indirici=()=>ind??=Promise.resolve(window.claude?.use?.('downloads')).catch(()=>null);indirici();
-async function indir(id){const de=m=>{if($('esnot'))$('esnot').textContent=m};let p;try{p=pdf(id)}catch(e){console.error(e);return de('PDF hazırlanamadı. Sayfayı yenileyip yeniden dene.')}
- const D=await indirici();if(D?.save)try{await D.save({filename:p.ad,data:p.b});return de('PDF indirildi: '+p.ad)}catch(e){return de(e?.code==='declined'?'İndirme iptal edildi.':e?.code==='rate_limited'?'Biraz bekleyip yeniden dene.':e?.code==='host_unavailable'?'Bu uygulama dosya kaydedemiyor. Sayfayı tarayıcıda aç.':'PDF indirilemedi. Sayfayı tarayıcıda açıp yeniden dene.')}
- const u=URL.createObjectURL(p.b),a=document.createElement('a');a.href=u;a.download=p.ad;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9000);de('PDF indiriliyor: '+p.ad)}
+ return{b:d.output('blob'),ad:pdfAd(w,x[2],'20-soru')}}
+const indir=id=>pdfKaydet(()=>pdf(id),m=>{if($('esnot'))$('esnot').textContent=m});
 document.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const s=t.dataset,id=sinif.simdi();if(!id||!DSINAV[id])return;
  if(s.en!==undefined&&isReady()){const r=kay(id),n=+s.en,v=+s.ev;r.ans[n]=r.ans[n]===v?-1:v;bit=0;yaz(id);document.querySelectorAll(`[data-en="${n}"]`).forEach(b=>{const k=+b.dataset.ev===r.ans[n];b.classList.toggle('sec',k);b.setAttribute('aria-pressed',k)})}
  else if(s.es==='pdf')indir(id);
